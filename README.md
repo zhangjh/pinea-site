@@ -6,6 +6,20 @@
 
 安装包请到 [Releases](https://github.com/zhangjh/pinea-site/releases) 下载；问题反馈请提交到 [Issues](https://github.com/zhangjh/pinea-site/issues)。
 
+## 界面预览
+
+主界面：垂直侧栏标签树、起始页与地址栏。
+
+![松针主界面](images/demo-main.png)
+
+命令面板（`Ctrl K`）：按标签、历史查找，或直接搜索与执行命令。
+
+![命令面板](images/demo-palette.png)
+
+资源与预算：内存占用、标签状态与已加载标签一目了然。
+
+<p align="center"><img src="images/demo-budget.png" alt="资源与预算面板" width="420"></p>
+
 ## 浏览器引擎
 
 松针不自研浏览器内核，也不内置 Chromium / Electron；界面外壳由 Tauri 2 实现，网页渲染直接使用操作系统提供的 WebView：
