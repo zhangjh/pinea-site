@@ -78,6 +78,7 @@ index.html / features.html / bench.html / faq.html / download.html
 assets/css/site.css   样式
 assets/js/site.js     交互：30 标签模拟器、实测平台切换、OS 识别、网盘按钮、实时 Release 渲染
 functions/api/latest-release.js  Pages Function：代理 GitHub Releases API（GITHUB_TOKEN、边缘缓存 60 秒）
+functions/_middleware.js          Pages Function 中间件：pinea-site.pages.dev 301 到 pinea.zhangjh.cn
 assets/img/           截图（WebP）、封面、图标
 assets/video/demo.mp4 实机演示（11.6s）
 robots.txt / sitemap.xml / manifest.webmanifest
@@ -102,7 +103,7 @@ wrangler pages deploy . --project-name pinea-site --branch master
 - 首次部署或更换环境时配置 token（只需一次）：`wrangler pages secret put GITHUB_TOKEN --project-name pinea-site`。
 - 下载方式：每个平台优先展示百度网盘 / 夸克网盘按钮，链接配置在 `assets/js/site.js` 的 `NETDISK` 对象中（`baidu`、`quark`，填入后按钮自动启用并隐藏「准备中」提示）；留空时保持占位。GitHub Releases 作为备选入口。
 - 站点统计：五个页面 body 末尾加载 51.la SDK 并 `LA.init`（`id`/`ck` 为 `LQimtWHBozlXmgXk`）。下载按钮事件由 `assets/js/site.js` 统一委托上报：`download_baidu`、`download_quark`（仅在网盘链接已配置、可实际跳转时）、`download_github`；SDK 被拦截或未加载时静默跳过。
-- 自定义域名 `pinea.zhangjh.cn` 在 Cloudflare Pages 项目中添加后，按提示配置 DNS 解析即可。
+- 自定义域名 `pinea.zhangjh.cn` 已绑定并生效；Pages 生产别名 `pinea-site.pages.dev` 由 `functions/_middleware.js` 301 到自定义域名，预览别名 `<hash>.pinea-site.pages.dev` 保留直连。站内资源一律用相对路径，canonical / OG / sitemap / JSON-LD 统一写 `https://pinea.zhangjh.cn`，不要再引用 `pages.dev`。
 - 新增或改名页面时，同步更新所有页面的导航/页脚链接、`sitemap.xml` 与各页 canonical。
 
 ## 提交 Issue 的注意事项
