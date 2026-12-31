@@ -2,9 +2,11 @@
 
 收放有度，针针有数。
 
-松针是一款轻量、AI 原生的桌面浏览器：不自研引擎，用标签生命周期治理锁死资源上限，用两级标签树组织全部浏览资产，内置自带 API Key 的 AI 助手。
+松针是一款不内置 Chromium 的桌面浏览器：界面跑在系统 WebView 上，给标签立硬上限、给内存画预算线，不用的标签分三级回收；AI 助手与密码保险库直接内置，数据留在你自己手里。
 
-安装包请到 [Releases](https://github.com/zhangjh/pinea-site/releases) 下载；问题反馈请提交到 [Issues](https://github.com/zhangjh/pinea-site/issues)。
+- 官网：<https://pinea.zhangjh.cn>（静态站，源码即本仓库的 `index.html` 与 `assets/`）
+- 下载：[Releases](https://github.com/zhangjh/pinea-site/releases)
+- 反馈：[Issues](https://github.com/zhangjh/pinea-site/issues)
 
 ## 界面预览
 
@@ -22,34 +24,62 @@
 
 ## 浏览器引擎
 
-松针不自研浏览器内核，也不内置 Chromium / Electron；界面外壳由 Tauri 2 实现，网页渲染直接使用操作系统提供的 WebView：
+松针不自研浏览器内核，也不内置 Chromium / Electron；外壳是 Rust 自建的薄壳（`tao` + `wry` + `muda`），网页渲染直接使用操作系统提供的 WebView：
 
 | 平台 | 渲染引擎 | 内核来源 |
 |---|---|---|
-| Windows | WebView2 | Chromium（与 Microsoft Edge 同源） |
-| macOS | WKWebView | WebKit（与 Safari 同源） |
+| Windows 10 / 11 x64 | WebView2 | Chromium（与 Microsoft Edge 同源） |
+| macOS 11+（Apple 芯片） | WKWebView | WebKit（与 Safari 同源） |
+| Linux x64 | WebKitGTK | WebKit |
 
-- 安装包只包含外壳与界面，不含浏览器内核，因此体积只有数 MB 到十余 MB；
+- 安装包只包含外壳与界面，不含浏览器内核：Windows 约 12 MB、macOS 约 6 MB；
 - 内核的安全更新与编解码、DRM 等能力跟随操作系统 / Edge 推送，无需等待浏览器自身升级；
-- 两个平台内核不同，同一网页在两端的行为与渲染可能有差异，遇到兼容问题请按 Issue 注意事项注明平台。
+- 外壳不向网页注入任何运行时对象，站点按普通 web 应用渲染；
+- Linux 为 CI 构建产物，用于编译与自测；主力支持平台为 Windows 与 macOS。各平台内核不同，同一网页的表现可能有差异，遇到兼容问题请按 Issue 注意事项注明平台。
 
 ## 主要特性
 
-- **标签资源治理**：标签分三级状态流转，活跃 → 温存（冻结暂停，保留页面状态）→ 冷存（释放页面资源但保留标签），点击随时恢复；不用的标签不关，也不占内存。
-- **可控预算**：已加载标签数有硬上限，内存占用可见、可归账，提供预算面板；超限自动冷存，当前标签、固定、音视频、会议、下载中等标签豁免回收。
-- **两级标签树**：工作区 → 标签组 → 标签节点；垂直侧栏组织全部标签，SQLite 本地持久化，崩溃或重启可恢复会话。
-- **轻量外壳**：Tauri 2 外壳 + 系统 WebView，引擎安全更新跟随系统，安装包小，无需注册账号（见下文「浏览器引擎」）。
-- **AI 原生**：自带 API Key（OpenAI 兼容接口，Key 存系统钥匙串）的 AI 能力；冷存前生成标签摘要以支持按意思搜索，无 Key 时降级为关键词搜索，不阻塞浏览。
-- **广告拦截**：内置广告与追踪拦截、Cookie 弹窗自动拒绝，模块按需加载、可分级配置。
+- **标签资源治理**：已加载标签有硬上限（默认 7，可调 2–24），内存预算线默认是系统内存的 25%（上限 3 GB）。隐藏 3 分钟进入温存（Windows 上挂起冻结页面），15 分钟或触达预算线后冷存（销毁页面进程，只保留标签节点、标题与滚动位置），点击随时恢复；当前标签、固定标签、播放中、会议、未提交输入、下载中、支付流程与白名单站点受 Root 保护，不会被回收。
+- **预算面板**：内存占用、标签状态分布与分组估算可查，回收有评分、可解释。
+- **两级标签树**：工作区 → 标签组 → 标签节点；垂直侧栏组织全部标签，收藏的标签收为一行，关闭的标签可在「最近关闭」找回，`Ctrl K` 在标签、历史与地址间直接查找。
+- **AI 原生（BYOK）**：自带 Key 接入任意 OpenAI 兼容模型，Key 存系统钥匙串（Windows DPAPI / macOS 钥匙串），不落库、不进同步、不进日志。当前页问答（带定位引用）、总结 / 翻译 / 划词动作 / 提取本页表格并导出 CSV；页面上下文默认关闭；单标签任务代理以最小闭环运行（快照最多 120 个元素，步骤可视化、可暂停、可人工确认，提交、删除、支付类动作始终由人确认），含提示注入防护与页面内容不可信隔离。
+- **密码保险库**：条目级 XChaCha20-Poly1305 加密，密钥由系统钥匙串 / DPAPI 托管 DEK，支持主密码恢复、TOTP，可从 Bitwarden / 1Password / CSV 导入。
+- **WebDAV 端到端加密同步**：免费、无需注册账号，同步到自己的坚果云 / Nextcloud 等 WebDAV 目录，服务端只看到密文；不运营同步服务器。
+- **内置能力替代扩展**：内置广告与追踪拦截（EasyList / EasyPrivacy / 中文列表）、Cookie 弹窗自动拒绝、下载目录可指定与风险分级、Chrome 书签与历史一次性导入、无痕工作区、应用内更新。
 - **隐私默认**：通知默认拒绝，摄像头 / 麦克风 / 定位询问，拦截第三方 Cookie。
-- **基础浏览**：地址栏与命令面板（在标签与历史中查找）、前进后退、页内查找、缩放、下载到固定目录、书签与历史导入。
-- **平台**：Windows 与 macOS。
+- **平台**：Windows 10 / 11 x64、macOS 11+（Apple 芯片）；Linux x64 构建用于自测。
 
 ## 暂不提供 / 已知边界
 
-- 当前为早期版本，以下能力仍在规划或开发中：云同步、密码库桥接、分屏、翻译、深色模式等；通过 Chrome 扩展扩展浏览器能力的方式不支持，需要的功能由内置模块提供。
-- **跨平台行为差异**：Windows 基于 Chromium 内核（WebView2），macOS 基于 Safari 内核（WKWebView），同一站点在两端的表现可能不同；macOS 上冷存后系统可能延迟回收部分进程内存，预算面板会标注。
+- 不支持 Chrome 扩展，需要的功能由内置模块提供（广告拦截、密码保险库、同步、导入等已内置；分屏、翻译等由内置能力逐步补齐）。
+- 没有移动端；暂不提供多标签任务 / 任务模板、定时哨兵、个人记忆、数据工坊与本地 MCP Server，不设时间承诺。
+- **安装包未签名**：Windows 未签名，SmartScreen 提示时点「更多信息 → 仍要运行」；macOS 未公证，首次打开请右键 App 选「打开」，或执行 `xattr -cr /Applications/Pinea.app`。应用内置更新，之后版本可在应用内直接升级。
 - **冷存恢复是尽力而为**：页面重新加载后，滚动位置、前进后退栈与表单提交后的状态可能无法完全还原。
+- **跨平台行为差异**：Windows 基于 Chromium 内核（WebView2），macOS 基于 Safari 内核（WKWebView），同一站点在两端的表现可能不同；温存冻结仅在 Windows 上可用。
+
+## 官网与部署
+
+本仓库同时是官网仓库：纯静态页，无构建步骤、无服务端、无账号与表单。
+
+```
+index.html            单页官网（内嵌 SVG 图标集）
+assets/css/site.css   样式
+assets/js/site.js     交互：30 标签模拟器、实测平台切换、OS 识别、下载区实时读取 Releases
+assets/img/           截图（WebP）、封面、图标
+assets/video/demo.mp4 实机演示（11.6s）
+images/               README 预览截图
+```
+
+本地预览：在仓库根目录执行 `python -m http.server 8788`，访问 <http://127.0.0.1:8788/>
+
+部署（Cloudflare Pages）：
+
+```bash
+npx wrangler pages deploy . --project-name pinea-site --branch master
+```
+
+- 下载区的版本号、文件名、体积与链接由 `assets/js/site.js` 在页面加载时读取 `https://api.github.com/repos/zhangjh/pinea-site/releases/latest` 刷新；读取失败时回退到页面内置的 v1.2.0 链接，不阻塞浏览。
+- 自定义域名 `pinea.zhangjh.cn` 在 Cloudflare Pages 项目中添加后，按提示配置 DNS 解析即可。
 
 ## 提交 Issue 的注意事项
 
