@@ -201,8 +201,8 @@
   // 网盘下载链接：填入后对应按钮自动启用；留空时保留「准备中」占位。
   // 例：baidu: 'https://pan.baidu.com/s/xxxx?pwd=yyyy'
   var NETDISK = {
-    baidu: '',
-    quark: ''
+    baidu: 'https://pan.baidu.com/s/1UbiyemIKoCOh_d9vSX2KsQ?pwd=c5rt',
+    quark: 'https://pan.quark.cn/s/7be8a457f597'
   };
   var NETDISK_LABEL = { baidu: '百度网盘', quark: '夸克网盘' };
 
