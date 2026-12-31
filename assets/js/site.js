@@ -234,6 +234,23 @@
     statusText.textContent = pendingNames + '链接准备中，可先使用 ' + readyNames + ' 或 GitHub Releases（备选）下载。';
   })();
 
+  // 下载按钮统计：网盘按钮仅在已配置链接（可实际下载）时计数，占位态不计数；
+  // SDK 被拦截或尚未加载时静默跳过，不影响下载跳转。
+  function trackDownload(name) {
+    try {
+      if (window.LA && typeof window.LA.track === 'function') window.LA.track(name);
+    } catch (e) { /* 统计失败不影响下载 */ }
+  }
+  document.addEventListener('click', function (ev) {
+    var target = ev.target;
+    if (!target || !target.closest) return;
+    if (target.closest('a.dl-gh')) { trackDownload('download_github'); return; }
+    var nd = target.closest('a.dl-nd');
+    if (!nd || !nd.getAttribute('href')) return;
+    if (nd.dataset.netdisk === 'baidu') trackDownload('download_baidu');
+    else if (nd.dataset.netdisk === 'quark') trackDownload('download_quark');
+  });
+
   // 最新 Release 更新日志：运行时请求同源 Pages Function /api/latest-release，
   // 由服务端携带 GITHUB_TOKEN 实时读取 GitHub Releases（边缘缓存 60 秒），发版无需重新部署。
   // 读取失败时不展示更新日志，也不更新版本号，不使用默认兜底版本说明。
