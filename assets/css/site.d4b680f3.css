@@ -563,6 +563,7 @@ kbd { font-family: var(--font); font-size: 0.78em; font-weight: 600; color: var(
   .boundary ul { grid-template-columns: 1fr; }
   .unsigned-card { grid-template-columns: 1fr; }
   .nav-links { display: none; }
+  .nav-cta { margin-left: auto; }
   .nav-burger { display: inline-flex; }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 32px; }
   .footer-brand { grid-column: 1 / -1; }
