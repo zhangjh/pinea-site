@@ -81,7 +81,9 @@ functions/api/latest-release.js  Pages Function：代理 GitHub Releases API（G
 functions/_middleware.js          Pages Function 中间件：pinea-site.pages.dev 301 到 pinea.zhangjh.cn
 scripts/hash-assets.mjs   给 CSS/JS 生成内容哈希文件名并同步五页引用
 assets/img/           截图（WebP）、封面、图标
-assets/video/demo.mp4 实机演示（11.6s）
+assets/video/demo.mp4 实机演示：预算面板与冷存恢复（11.6s）
+assets/video/demo-agent.mp4 多标签任务代理实机演示（25s，本地演示站点与模型响应）
+assets/img/demo-poster.webp / demo-agent-poster.webp 两个视频的封面
 robots.txt / sitemap.xml / manifest.webmanifest
 images/               README 预览截图
 ```
