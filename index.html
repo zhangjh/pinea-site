@@ -535,7 +535,7 @@
 
       <div class="roadmap">
         <span class="roadmap-k">规划中</span>
-        <p>多标签任务与任务模板 · 哨兵监控（语义 diff 与行动闭环）· 个人记忆（历史语义检索）· 数据工坊 · 统一工具层与本地 MCP Server。不设时间承诺，未交付前不演示、不承诺替代任意扩展。</p>
+        <p>多标签任务与任务模板 · 哨兵监控（语义 diff 与行动闭环）· 个人记忆（历史语义检索）· 数据工坊 · 统一工具层与本地 MCP Server。</p>
       </div>
     </div>
   </section>
@@ -635,7 +635,7 @@
         </details>
         <details>
           <summary>扩展怎么办？不支持 Chrome 扩展吗？<svg class="ico"><use href="#i-chev"/></svg></summary>
-          <div class="faq-body"><p>松针不支持 Chrome 扩展，也不计划做扩展宿主或常驻 AI 插件。原本靠扩展解决的事，正逐步做成内置能力：广告拦截、密码保险库已经落地，AI 助手提供页面问答、总结、翻译、划词与表格提取，后续继续覆盖任务与轻量自动化。代价也要说清：依赖在特定网站持续注入 UI / 脚本的深度定制扩展、企业内网插件、依赖扩展登录态的第三方工具，松针替代不了；重度依赖这些，暂时别迁。</p></div>
+          <div class="faq-body"><p>松针不支持 Chrome 扩展，也不做扩展宿主。到了 AI 时代，扩展已经不是好解法：从装上起就常驻内存、长期占着权限，功能写死在安装包里，不能按需加载，解决一个新问题就得再装一个，越装越重。松针用内置能力 + AI 助手替代：广告拦截、密码保险库、同步与导入已经内置；页面问答、总结、翻译、划词、表格提取与单标签任务由 AI 助手按需完成，用完即走，不用先装插件。边界也要说清：依赖在特定网站持续注入 UI / 脚本的深度定制扩展、企业内网插件、依赖扩展登录态的第三方工具，松针替代不了；重度依赖这些，暂时别迁。</p></div>
         </details>
         <details>
           <summary>密码和同步怎么处理？<svg class="ico"><use href="#i-chev"/></svg></summary>
@@ -667,8 +667,20 @@
       <header class="sec-head light">
         <p class="kicker"><span>09</span> 下载</p>
         <h2>现在就用松针。</h2>
-        <p class="sec-lead">免费、无需账号。安装包从 GitHub Releases 实时读取最新版本；遇到问题或有想要的功能，欢迎到 Issues 反馈。</p>
+        <p class="sec-lead">免费、无需账号。优先通过网盘下载，GitHub Releases 作为备选。</p>
       </header>
+
+      <aside class="release-card" id="release-card" hidden aria-label="最新版本更新日志">
+        <div class="release-meta">
+          <span class="release-k">最新版本</span>
+          <b class="release-tag" id="release-tag"></b>
+          <span class="release-date" id="release-date"></span>
+          <a class="release-all" id="release-all" href="https://github.com/zhangjh/pinea-site/releases" target="_blank" rel="noopener">Release 详情<svg class="ico"><use href="#i-external"/></svg></a>
+        </div>
+        <div class="release-notes" id="release-notes"></div>
+      </aside>
+
+      <p class="dl-status" id="dl-status"><svg class="ico"><use href="#i-info"/></svg><span id="dl-status-text">网盘链接准备中，当前可通过 GitHub Releases（备选）下载。</span></p>
 
       <div class="dl-grid" id="dl-grid">
         <article class="dl-card" data-os="windows">
@@ -678,10 +690,13 @@
             <span class="dl-rec">推荐给你</span>
           </div>
           <p class="dl-req">使用系统 WebView2（Windows 11 自带；Windows 10 需安装 WebView2 Runtime）</p>
-          <a class="btn primary block dl-link" data-asset="windows" href="https://github.com/zhangjh/pinea-site/releases/download/v1.2.0/pinea-v1.2.0-windows-x64.exe" rel="noopener">
-            <svg class="ico"><use href="#i-download"/></svg><span>下载 Windows 版</span>
-          </a>
-          <p class="dl-file"><span data-role="filename">pinea-v1.2.0-windows-x64.exe</span><i>·</i><span data-role="size">12.4 MB</span><i>·</i><span data-role="version">v1.2.0</span></p>
+          <div class="dl-acts">
+            <div class="dl-nd-row">
+              <a class="dl-nd" data-netdisk="baidu" data-os="windows" aria-disabled="true">百度网盘</a>
+              <a class="dl-nd" data-netdisk="quark" data-os="windows" aria-disabled="true">夸克网盘</a>
+            </div>
+            <a class="dl-gh" href="https://github.com/zhangjh/pinea-site/releases/latest" target="_blank" rel="noopener"><svg class="ico"><use href="#i-external"/></svg>GitHub Releases（备选）</a>
+          </div>
           <p class="dl-warn">未签名：SmartScreen 提示时点「更多信息 → 仍要运行」。</p>
         </article>
 
@@ -692,10 +707,13 @@
             <span class="dl-rec">推荐给你</span>
           </div>
           <p class="dl-req">使用系统 WKWebView；当前发布 Apple Silicon（arm64）构建</p>
-          <a class="btn primary block dl-link" data-asset="macos" href="https://github.com/zhangjh/pinea-site/releases/download/v1.2.0/pinea-v1.2.0-macos-arm64.dmg" rel="noopener">
-            <svg class="ico"><use href="#i-download"/></svg><span>下载 macOS 版</span>
-          </a>
-          <p class="dl-file"><span data-role="filename">pinea-v1.2.0-macos-arm64.dmg</span><i>·</i><span data-role="size">6.3 MB</span><i>·</i><span data-role="version">v1.2.0</span></p>
+          <div class="dl-acts">
+            <div class="dl-nd-row">
+              <a class="dl-nd" data-netdisk="baidu" data-os="macos" aria-disabled="true">百度网盘</a>
+              <a class="dl-nd" data-netdisk="quark" data-os="macos" aria-disabled="true">夸克网盘</a>
+            </div>
+            <a class="dl-gh" href="https://github.com/zhangjh/pinea-site/releases/latest" target="_blank" rel="noopener"><svg class="ico"><use href="#i-external"/></svg>GitHub Releases（备选）</a>
+          </div>
           <p class="dl-warn">未公证：首次打开请右键 App 选「打开」，或执行 <code>xattr -cr /Applications/Pinea.app</code>。</p>
         </article>
 
@@ -706,16 +724,18 @@
             <span class="dl-rec">推荐给你</span>
           </div>
           <p class="dl-req">CI 构建产物，用于编译与自测；主力支持平台为 Windows 与 macOS</p>
-          <a class="btn primary block dl-link" data-asset="linux" href="https://github.com/zhangjh/pinea-site/releases/download/v1.2.0/pinea-v1.2.0-linux-x64.tar.gz" rel="noopener">
-            <svg class="ico"><use href="#i-download"/></svg><span>下载 Linux 版</span>
-          </a>
-          <p class="dl-file"><span data-role="filename">pinea-v1.2.0-linux-x64.tar.gz</span><i>·</i><span data-role="size">7.3 MB</span><i>·</i><span data-role="version">v1.2.0</span></p>
+          <div class="dl-acts">
+            <div class="dl-nd-row">
+              <a class="dl-nd" data-netdisk="baidu" data-os="linux" aria-disabled="true">百度网盘</a>
+              <a class="dl-nd" data-netdisk="quark" data-os="linux" aria-disabled="true">夸克网盘</a>
+            </div>
+            <a class="dl-gh" href="https://github.com/zhangjh/pinea-site/releases/latest" target="_blank" rel="noopener"><svg class="ico"><use href="#i-external"/></svg>GitHub Releases（备选）</a>
+          </div>
           <p class="dl-warn">解压即用，安装脚本会注册桌面入口与图标。</p>
         </article>
       </div>
 
       <div class="dl-foot">
-        <p class="dl-updated" id="dl-updated">当前提供 <b>v1.2.0</b> 安装包 · <a href="https://github.com/zhangjh/pinea-site/releases" target="_blank" rel="noopener">查看全部版本<svg class="ico"><use href="#i-external"/></svg></a></p>
         <div class="unsigned-card">
           <div>
             <h3><svg class="ico"><use href="#i-shield"/></svg> 为什么没有签名？</h3>

@@ -162,7 +162,7 @@
     });
   }
 
-  /* ---------------- 下载：平台识别 + 读取最新 Release ---------------- */
+  /* ---------------- 下载：平台识别 + 网盘链接 + 最新 Release 更新日志 ---------------- */
   function detectOS() {
     var ua = '';
     if (navigator.userAgentData && navigator.userAgentData.platform) ua = navigator.userAgentData.platform;
@@ -174,7 +174,6 @@
   }
   var OS = detectOS();
   var OS_LABEL = { windows: 'Windows', macos: 'macOS', linux: 'Linux' };
-  var cards = $$('.dl-card');
   if (OS) {
     var rec = $('.dl-card[data-os="' + OS + '"]');
     if (rec) rec.classList.add('is-rec');
@@ -185,66 +184,110 @@
     if (winCard) winCard.classList.add('is-rec');
   }
 
-  var ASSETS = {
-    windows: /-windows-x64\.exe$/i,
-    macos: /-macos-arm64\.dmg$/i,
-    linux: /-linux-x64\.tar\.gz$/i
+  // 网盘下载链接：填入后对应按钮自动启用；留空时保留「准备中」占位。
+  // 例：baidu: 'https://pan.baidu.com/s/xxxx?pwd=yyyy'
+  var NETDISK = {
+    baidu: '',
+    quark: ''
   };
-  var RELEASES_URL = 'https://github.com/zhangjh/pinea-site/releases';
-  var updatedEl = $('#dl-updated');
+  var NETDISK_LABEL = { baidu: '百度网盘', quark: '夸克网盘' };
 
-  function fmtSize(bytes) {
-    if (!bytes && bytes !== 0) return '';
-    return (bytes / 1048576).toFixed(1) + ' MB';
+  (function applyNetdisk() {
+    $$('.dl-nd').forEach(function (a) {
+      var url = NETDISK[a.dataset.netdisk];
+      if (!url) return;
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.removeAttribute('aria-disabled');
+      a.title = '打开' + (NETDISK_LABEL[a.dataset.netdisk] || '网盘') + '下载';
+    });
+    var statusEl = $('#dl-status');
+    var statusText = $('#dl-status-text');
+    if (!statusEl || !statusText) return;
+    var keys = Object.keys(NETDISK_LABEL);
+    var pending = keys.filter(function (k) { return !NETDISK[k]; });
+    if (!pending.length) {
+      statusEl.hidden = true;
+      return;
+    }
+    if (pending.length === keys.length) {
+      statusText.textContent = '网盘链接准备中，当前可通过 GitHub Releases（备选）下载。';
+      return;
+    }
+    var readyNames = keys.filter(function (k) { return !!NETDISK[k]; }).map(function (k) { return NETDISK_LABEL[k]; }).join('、');
+    var pendingNames = pending.map(function (k) { return NETDISK_LABEL[k]; }).join('、');
+    statusText.textContent = pendingNames + '链接准备中，可先使用 ' + readyNames + ' 或 GitHub Releases（备选）下载。';
+  })();
+
+  // 最新 Release 更新日志：由 scripts/sync-release.mjs 从 Releases Atom 源生成 assets/data/release.json。
+  // 页面不再请求 GitHub API；读取失败时直接不展示更新日志，不使用默认兜底版本说明。
+  var RELEASE_DATA = 'assets/data/release.json';
+  var NOTES_TAGS = { P: 1, BR: 1, UL: 1, OL: 1, LI: 1, STRONG: 1, B: 1, EM: 1, I: 1, CODE: 1, PRE: 1, A: 1, H3: 1, H4: 1, BLOCKQUOTE: 1, HR: 1 };
+  var NOTES_DROP = { SCRIPT: 1, STYLE: 1, IFRAME: 1, OBJECT: 1, EMBED: 1, TEMPLATE: 1, NOSCRIPT: 1, SVG: 1, MATH: 1, FORM: 1, INPUT: 1, BUTTON: 1, TEXTAREA: 1, SELECT: 1 };
+
+  function sanitizeNotes(html, target) {
+    var parsed = new DOMParser().parseFromString('<div id="release-notes-root">' + html + '</div>', 'text/html');
+    var root = parsed.getElementById('release-notes-root');
+    if (!root) return;
+    function clean(node) {
+      var frag = document.createDocumentFragment();
+      Array.prototype.forEach.call(node.childNodes, function (n) {
+        if (n.nodeType === 3) { frag.appendChild(document.createTextNode(n.nodeValue)); return; }
+        if (n.nodeType !== 1) return;
+        var tag = n.tagName;
+        if (NOTES_DROP[tag]) return;
+        if (!NOTES_TAGS[tag]) { frag.appendChild(clean(n)); return; }
+        var el = document.createElement(tag.toLowerCase());
+        if (tag === 'A') {
+          var href = n.getAttribute('href') || '';
+          if (/^https?:\/\//i.test(href)) {
+            el.setAttribute('href', href);
+            el.setAttribute('target', '_blank');
+            el.setAttribute('rel', 'noopener');
+          }
+        }
+        el.appendChild(clean(n));
+        frag.appendChild(el);
+      });
+      return frag;
+    }
+    target.appendChild(clean(root));
+  }
+
+  function formatDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
 
   function applyRelease(rel) {
-    if (!rel || !rel.tag_name) return;
-    var assets = Array.isArray(rel.assets) ? rel.assets : [];
-    cards.forEach(function (card) {
-      var os = card.dataset.os;
-      var re = ASSETS[os];
-      var asset = assets.filter(function (a) { return re.test(a.name || ''); })[0];
-      if (!asset) return;
-      var link = $('.dl-link', card);
-      if (link) link.href = asset.browser_download_url;
-      var fn = $('[data-role="filename"]', card);
-      var sz = $('[data-role="size"]', card);
-      var ver = $('[data-role="version"]', card);
-      if (fn) fn.textContent = asset.name;
-      if (sz) sz.textContent = fmtSize(asset.size);
-      if (ver) ver.textContent = rel.tag_name;
-    });
-    if (updatedEl) {
-      var date = '';
-      try {
-        if (rel.published_at) {
-          var d = new Date(rel.published_at);
-          date = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-        }
-      } catch (e) { /* ignore */ }
-      updatedEl.innerHTML = '最新版本 <b>' + escapeHtml(rel.tag_name) + '</b>' + (date ? ' · 发布于 ' + date : '') +
-        ' · <a href="' + RELEASES_URL + '" target="_blank" rel="noopener">查看全部版本<svg class="ico"><use href="#i-external"/></svg></a>';
-    }
-  }
-
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
-    });
-  }
-
-  if (window.fetch && cards.length) {
-    fetch('https://api.github.com/repos/zhangjh/pinea-site/releases/latest', {
-      headers: { Accept: 'application/vnd.github+json' },
-      cache: 'no-store'
-    }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    }).then(applyRelease).catch(function () {
-      if (updatedEl) {
-        updatedEl.innerHTML = '当前提供 <b>v1.2.0</b> 安装包 · <a href="' + RELEASES_URL + '" target="_blank" rel="noopener">查看全部版本<svg class="ico"><use href="#i-external"/></svg></a>';
+    if (!rel || !rel.tag) return;
+    var card = $('#release-card');
+    if (!card) return;
+    var tagEl = $('#release-tag');
+    var dateEl = $('#release-date');
+    var allEl = $('#release-all');
+    var notesEl = $('#release-notes');
+    if (tagEl) tagEl.textContent = rel.tag;
+    if (dateEl) dateEl.textContent = rel.updated ? formatDate(rel.updated) : '';
+    if (allEl && /^https?:\/\//i.test(rel.url || '')) allEl.href = rel.url;
+    if (notesEl) {
+      notesEl.textContent = '';
+      if (rel.notesHtml) {
+        sanitizeNotes(String(rel.notesHtml), notesEl);
+        notesEl.hidden = !notesEl.childNodes.length;
+      } else {
+        notesEl.hidden = true;
       }
-    });
+    }
+    card.hidden = false;
+  }
+
+  if (window.fetch && window.DOMParser) {
+    fetch(RELEASE_DATA, { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(applyRelease)
+      .catch(function () { /* 读取失败：不展示更新日志，也不显示兜底版本说明 */ });
   }
 })();

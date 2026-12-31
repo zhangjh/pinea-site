@@ -64,7 +64,9 @@
 ```
 index.html            单页官网（内嵌 SVG 图标集）
 assets/css/site.css   样式
-assets/js/site.js     交互：30 标签模拟器、实测平台切换、OS 识别、下载区实时读取 Releases
+assets/js/site.js     交互：30 标签模拟器、实测平台切换、OS 识别、网盘按钮、更新日志渲染
+assets/data/release.json  最新版本更新日志（由 scripts/sync-release.mjs 从 Releases Atom 源生成）
+scripts/sync-release.mjs  同步最新 Release 更新日志（读取 github.com/.../releases.atom，不走 API）
 assets/img/           截图（WebP）、封面、图标
 assets/video/demo.mp4 实机演示（11.6s）
 images/               README 预览截图
@@ -72,13 +74,15 @@ images/               README 预览截图
 
 本地预览：在仓库根目录执行 `python -m http.server 8788`，访问 <http://127.0.0.1:8788/>
 
-部署（Cloudflare Pages）：
+发版后同步最新更新日志并部署（Cloudflare Pages）：
 
 ```bash
-npx wrangler pages deploy . --project-name pinea-site --branch master
+node scripts/sync-release.mjs      # 读取 https://github.com/zhangjh/pinea-site/releases.atom，写入 assets/data/release.json
+wrangler pages deploy . --project-name pinea-site --branch master
 ```
 
-- 下载区的版本号、文件名、体积与链接由 `assets/js/site.js` 在页面加载时读取 `https://api.github.com/repos/zhangjh/pinea-site/releases/latest` 刷新；读取失败时回退到页面内置的 v1.2.0 链接，不阻塞浏览。
+- 官网不请求 GitHub API：`assets/data/release.json` 保存最新 Release 的版本号、日期、链接与 Release Notes（HTML），页面加载本地 JSON 渲染更新日志，并做标签白名单净化。读取失败时不展示更新日志，不使用兜底版本说明。
+- 下载方式：每个平台优先展示百度网盘 / 夸克网盘按钮，链接配置在 `assets/js/site.js` 的 `NETDISK` 对象中（`baidu`、`quark`，填入后按钮自动启用并隐藏「准备中」提示）；留空时保持占位。GitHub Releases 作为备选入口。
 - 自定义域名 `pinea.zhangjh.cn` 在 Cloudflare Pages 项目中添加后，按提示配置 DNS 解析即可。
 
 ## 提交 Issue 的注意事项
