@@ -107,6 +107,7 @@ wrangler pages deploy . --project-name pinea-site --branch master
 - 自定义域名 `pinea.zhangjh.cn` 已绑定并生效；Pages 生产别名 `pinea-site.pages.dev` 由 `functions/_middleware.js` 301 到自定义域名，预览别名 `<hash>.pinea-site.pages.dev` 保留直连。站内资源一律用相对路径，canonical / OG / sitemap / JSON-LD 统一写 `https://pinea.zhangjh.cn`，不要再引用 `pages.dev`。
 - 新增或改名页面时，同步更新所有页面的导航/页脚链接、`sitemap.xml` 与各页 canonical。
 - 静态资源缓存：Pages 对静态资源强制 `Cache-Control: public, max-age=14400, must-revalidate`（Functions 改不动，`_headers` 也不作用于 Functions 响应），HTML 则是 `max-age=0`。因此 CSS/JS 必须用内容哈希文件名，避免部署后浏览器用旧缓存配新 HTML（首次改造时页面还短暂出现过「新 HTML 配旧 CSS」）。**改完 CSS/JS 后运行 `node scripts/hash-assets.mjs`**：按内容重命名 `assets/css/site.<hash>.css`、`assets/js/site.<hash>.js` 并同步五个页面的引用，再部署即可；脚本幂等，未改动时不会改任何文件。
+- 部署目录就是仓库根：`functions/` 不会被当作静态文件公开（只作为 Functions 打包），但仓库其余文件（`README.md`、`scripts/` 等）会随静态资产公开（`.assetsignore` 对 `wrangler pages deploy` 不生效，已移除）。不要把敏感内容放进仓库。
 
 ## 提交 Issue 的注意事项
 
