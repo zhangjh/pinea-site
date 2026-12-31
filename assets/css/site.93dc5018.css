@@ -387,6 +387,7 @@ kbd { font-family: var(--font); font-size: 0.78em; font-weight: 600; color: var(
 .roadmap { display: flex; gap: 14px; align-items: flex-start; margin-top: 18px; padding: 16px 20px; border-radius: 14px; border: 1px dashed rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .03); }
 .roadmap-k { flex: none; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: #0e2a20; background: #8fe0c0; border-radius: 999px; padding: 3px 10px; margin-top: 2px; }
 .roadmap p { font-size: 13px; color: rgba(234, 243, 238, .72); line-height: 1.7; }
+.roadmap p b { color: #c8f3e1; font-weight: 650; }
 
 /* Privacy */
 .privacy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 22px; }
@@ -480,6 +481,15 @@ kbd { font-family: var(--font); font-size: 0.78em; font-weight: 600; color: var(
 .unsigned-card li { position: relative; padding-left: 28px; }
 .unsigned-card li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 2px; width: 19px; height: 19px; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #8fe0c0; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
 .unsigned-card b { color: #fff; font-weight: 650; }
+.sponsor-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: center; padding: 24px 28px; border-radius: var(--radius); background: rgba(255, 255, 255, .055); border: 1px solid rgba(255, 255, 255, .13); }
+.sponsor-k { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8fe0c0; margin-bottom: 8px; }
+.sponsor-copy h3 { font-size: 17px; color: #f2f8f4; margin-bottom: 8px; }
+.sponsor-copy p:not(.sponsor-k) { font-size: 13.5px; color: rgba(234, 243, 238, .72); line-height: 1.75; max-width: 560px; }
+.sponsor-qr { display: grid; justify-items: center; gap: 8px; }
+.sponsor-frame { display: block; padding: 10px; background: #fff; border-radius: 16px; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .5); transition: transform .18s ease; }
+.sponsor-frame:hover { transform: translateY(-2px); }
+.sponsor-frame img { width: 200px; height: 200px; border-radius: 8px; }
+.sponsor-qr small { font-size: 12px; color: rgba(234, 243, 238, .55); font-style: italic; }
 
 /* Footer */
 .site-footer { background: #0a1f17; color: rgba(234, 243, 238, .7); padding: 48px 0 28px; border-top: 1px solid rgba(255, 255, 255, .06); }
@@ -605,6 +615,8 @@ kbd { font-family: var(--font); font-size: 0.78em; font-weight: 600; color: var(
   .dl-card { padding: 20px 18px; }
   .release-card { grid-template-columns: 1fr; gap: 12px; padding: 18px 16px; }
   .unsigned-card { padding: 20px 18px; }
+  .sponsor-card { grid-template-columns: 1fr; padding: 20px 18px; }
+  .sponsor-frame img { width: 160px; height: 160px; }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 24px; }
   .footer-brand, .footer-works, .footer-contact { grid-column: 1 / -1; }
   .footer-works ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
