@@ -243,7 +243,7 @@
       return r.json();
     }).then(applyRelease).catch(function () {
       if (updatedEl) {
-        updatedEl.innerHTML = '暂时读不到最新版本，<a href="' + RELEASES_URL + '" target="_blank" rel="noopener">前往 Releases 查看<svg class="ico"><use href="#i-external"/></svg></a>';
+        updatedEl.innerHTML = '当前提供 <b>v1.2.0</b> 安装包 · <a href="' + RELEASES_URL + '" target="_blank" rel="noopener">查看全部版本<svg class="ico"><use href="#i-external"/></svg></a>';
       }
     });
   }
