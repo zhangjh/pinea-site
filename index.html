@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>松针 Pinea — 收放有度，针针有数</title>
-<meta name="description" content="松针是一款不内置 Chromium 的桌面浏览器：用系统 WebView，给标签上硬上限、给内存立预算，标签分活跃 / 温存 / 冷存三级回收；内置自带 Key 的 AI 助手与密码保险库，同步走 WebDAV 端到端加密。">
+<title>松针 Pinea — 不内置 Chromium 的轻量桌面浏览器</title>
+<meta name="description" content="松针 Pinea 是不内置 Chromium 的桌面浏览器：用系统 WebView，给标签立硬上限、给内存画预算线，标签分活跃 / 温存 / 冷存三级回收；内置 BYOK AI 助手与加密密码保险库，同步走 WebDAV 端到端加密。">
 <meta name="theme-color" content="#f6f4ee">
 <link rel="canonical" href="https://pinea.zhangjh.cn/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="松针 Pinea">
 <meta property="og:title" content="松针 Pinea — 收放有度，针针有数">
-<meta property="og:description" content="不内置 Chromium 的桌面浏览器。标签有硬上限，内存有预算，AI 自带 Key。">
+<meta property="og:description" content="松针 Pinea 是不内置 Chromium 的桌面浏览器：用系统 WebView，给标签立硬上限、给内存画预算线，标签分活跃 / 温存 / 冷存三级回收；内置 BYOK AI 助手与加密密码保险库，同步走 WebDAV 端到端加密。">
 <meta property="og:url" content="https://pinea.zhangjh.cn/">
 <meta property="og:image" content="https://pinea.zhangjh.cn/assets/img/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -26,10 +26,10 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "松针 Pinea",
+  "description": "不内置 Chromium 的桌面浏览器：系统 WebView 薄壳，标签硬上限、内存预算线与活跃 / 温存 / 冷存三级回收，内置 BYOK AI 助手与加密密码保险库。",
   "operatingSystem": "Windows 10, Windows 11, macOS 11+, Linux",
   "applicationCategory": "WebBrowser",
-  "softwareVersion": "1.2.0",
-  "downloadUrl": "https://github.com/zhangjh/pinea-site/releases/latest",
+  "downloadUrl": "https://pinea.zhangjh.cn/download",
   "url": "https://pinea.zhangjh.cn/",
   "screenshot": "https://pinea.zhangjh.cn/assets/img/shot-main.webp",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
@@ -69,19 +69,19 @@
 
 <header class="site-header" id="site-header">
   <div class="nav-inner">
-    <a class="brand" href="#top" aria-label="松针 Pinea 首页">
+    <a class="brand" href="/" aria-label="松针 Pinea 首页">
       <img src="assets/img/logo-mark.svg" alt="" width="30" height="30">
       <span class="brand-name">松针 <em>Pinea</em></span>
     </a>
-    <nav class="nav-links" id="nav-links" aria-label="页内导航">
-      <a href="#mechanism">资源治理</a>
-      <a href="#bench">实测数据</a>
-      <a href="#features">界面</a>
-      <a href="#ai">AI</a>
-      <a href="#faq">FAQ</a>
+    <nav class="nav-links" id="nav-links" aria-label="主导航">
+      <a href="/#mechanism">资源治理</a>
+      <a href="/bench">实测数据</a>
+      <a href="/features">功能</a>
+      <a href="/features#ai">AI</a>
+      <a href="/faq">FAQ</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn sm primary" href="#download" data-nav-download>
+      <a class="btn sm primary" href="/download">
         <svg class="ico"><use href="#i-download"/></svg><span>下载</span>
       </a>
       <button class="nav-burger" id="nav-burger" aria-label="打开导航" aria-expanded="false" aria-controls="nav-links">
@@ -97,14 +97,14 @@
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><i class="dot"></i> v1.2.0 · Windows / macOS / Linux</p>
+        <p class="eyebrow"><i class="dot"></i> <span data-latest-version>v1.2.0</span> · Windows / macOS / Linux</p>
         <h1>收放有度，<br><span class="hl">针针有数。</span></h1>
         <p class="lead">松针是一款<b>不内置 Chromium</b> 的桌面浏览器：界面跑在系统 WebView 上，给标签立硬上限、给内存画预算线，不用的标签分三级回收；AI 助手与密码保险库直接内置，数据留在你自己手里。</p>
         <div class="hero-cta">
-          <a class="btn primary lg" id="hero-download" href="#download">
-            <svg class="ico"><use href="#i-download"/></svg><span id="hero-download-label">下载松针</span>
+          <a class="btn primary lg" id="hero-download" href="/download">
+            <svg class="ico"><use href="#i-download"/></svg><span data-download-label>下载松针</span>
           </a>
-          <a class="btn ghost lg" href="#bench">看看实测数据<svg class="ico"><use href="#i-arrow"/></svg></a>
+          <a class="btn ghost lg" href="/bench">看看实测数据<svg class="ico"><use href="#i-arrow"/></svg></a>
         </div>
         <ul class="hero-meta">
           <li>安装包 6–12 MB</li>
@@ -141,7 +141,7 @@
     </div>
   </section>
 
-  <!-- ============ PAIN ============ -->
+<!-- ============ PAIN ============ -->
   <section class="section" id="pain">
     <div class="container">
       <header class="sec-head">
@@ -189,7 +189,9 @@
     </div>
   </section>
 
-  <!-- ============ MECHANISM ============ -->
+  
+
+<!-- ============ MECHANISM ============ -->
   <section class="section section-alt" id="mechanism">
     <div class="container">
       <header class="sec-head">
@@ -230,7 +232,7 @@
             <p class="sim-note" id="sim-note">刚打开：7 个标签真正加载，23 个只留节点。硬上限默认 7，可调 2–24。</p>
           </div>
         </div>
-        <p class="sim-foot">数据为 Windows 真机实测（i5-1335U / 16 GB / WebView2 159 / Chrome 159，USS 私有工作集，本地确定性页集，单次运行），用于展示机制；完整口径与双平台数据见<a href="#bench">实测数据</a>。</p>
+        <p class="sim-foot">数据为 Windows 真机实测（i5-1335U / 16 GB / WebView2 159 / Chrome 159，USS 私有工作集，本地确定性页集，单次运行），用于展示机制；完整口径与双平台数据见<a href="/bench">实测数据</a>。</p>
       </div>
 
       <div class="mech-grid">
@@ -278,310 +280,81 @@
     </div>
   </section>
 
-  <!-- ============ BENCH ============ -->
-  <section class="section" id="bench">
+  
+
+  <!-- ============ BENCH PREVIEW ============ -->
+  <section class="section" id="bench-preview">
     <div class="container">
       <header class="sec-head">
         <p class="kicker"><span>03</span> 真机实测</p>
         <h2>不跟 Chrome 比开关数量，<br><span class="hl-ink">比同机同标签集下的账。</span></h2>
-        <p class="sec-lead">30 个重型标签页（每页 32 MB 堆 + 3000 DOM），同机对照 Chrome 159 Memory Saver 最高档。Mac 与 Windows 的真机数据分列呈现，绝对值不跨平台横比。</p>
+        <p class="sec-lead">30 个重型标签页（每页 32 MB 堆 + 3000 DOM），同机对照 Chrome 159 Memory Saver 最高档；Windows 与 macOS 的真机数据分列呈现，绝对值不跨平台横比。</p>
       </header>
-
-      <div class="bench-switch" role="tablist" aria-label="选择测试平台">
-        <button class="bench-opt is-on" role="tab" aria-selected="true" data-platform="windows">
-          <svg class="ico"><use href="#i-window"/></svg> Windows 真机
-        </button>
-        <button class="bench-opt" role="tab" aria-selected="false" data-platform="macos">
-          <svg class="ico"><use href="#i-apple"/></svg> macOS 真机
-        </button>
+      <div class="home-bench">
+        <article class="home-bench-card">
+          <span class="hb-os"><svg class="ico"><use href="#i-window"/></svg> Windows 真机</span>
+          <div class="hb-num"><b>−89.3<small>%</small></b><span>30 个重型标签 · 闲置 150 秒</span></div>
+          <p>松针 <strong>352 MB</strong> vs Chrome 3,288 MB：7 个已加载（1 活跃 + 5 温存冻结 + 24 冷存），Chrome 最高档未丢弃任何标签。</p>
+        </article>
+        <article class="home-bench-card">
+          <span class="hb-os"><svg class="ico"><use href="#i-apple"/></svg> macOS 真机</span>
+          <div class="hb-num"><b>−66.7<small>%</small></b><span>30 个重型标签 · 闲置 150 秒</span></div>
+          <p>松针 <strong>746.5 MB</strong> vs Chrome 2,240.7 MB：冷恢复 p50 0.30 s（Win）/ 0.18 s（Mac），失控页回收 84.4% / 87.5%。</p>
+        </article>
       </div>
-
-      <!-- Windows -->
-      <div class="bench-panel" data-platform-panel="windows">
-        <div class="bench-hero">
-          <div class="bench-big">
-            <span class="bench-k">30 个重型标签 · 闲置 150 秒</span>
-            <div class="bench-num"><b>−89.3<small>%</small></b><span>松针 <strong>352 MB</strong> vs Chrome 3,288 MB</span></div>
-            <p class="bench-desc">松针保持 7 个已加载（1 活跃 + 5 温存冻结 + 24 冷存）；Chrome 最高档在 150 秒内一个标签都没丢弃。</p>
-          </div>
-          <div class="bench-mini-grid">
-            <div class="stat-mini"><span>失控标签隐藏 200s</span><b>211 MB</b><em>松针回收 84.4%</em></div>
-            <div class="stat-mini"><span>同场景 Chrome</span><b>1,433 MB</b><em>−3.5%，不回收</em></div>
-            <div class="stat-mini"><span>冷恢复 p50</span><b>0.30 s</b><em>n=24</em></div>
-          </div>
-        </div>
-        <div class="bench-rows">
-          <div class="bar-row">
-            <div class="bar-label"><span>30 标签 · 闲置 150s</span><small>内存越低越好 · USS MB</small></div>
-            <div class="bar-pair">
-              <div class="bar-line pinea"><span class="bn">松针</span><div class="bt"><i style="--w:10.7%"></i></div><b>352</b></div>
-              <div class="bar-line chrome"><span class="bn">Chrome</span><div class="bt"><i style="--w:100%"></i></div><b>3,288</b></div>
-            </div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label"><span>失控页 · 隐藏 200s 后</span><small>松针 211 vs Chrome 1,433 MB</small></div>
-            <div class="bar-pair">
-              <div class="bar-line pinea"><span class="bn">松针</span><div class="bt"><i style="--w:14.7%"></i></div><b>211</b></div>
-              <div class="bar-line chrome"><span class="bn">Chrome</span><div class="bt"><i style="--w:100%"></i></div><b>1,433</b></div>
-            </div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label"><span>0 标签基线</span><small>空窗口常驻占用</small></div>
-            <div class="bar-pair">
-              <div class="bar-line pinea"><span class="bn">松针</span><div class="bt"><i style="--w:80.5%"></i></div><b>158</b></div>
-              <div class="bar-line chrome"><span class="bn">Chrome</span><div class="bt"><i style="--w:100%"></i></div><b>197</b></div>
-            </div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label"><span>单标签增量成本</span><small>不占优：1.08×（Mac 1.2×）</small></div>
-            <div class="bar-pair">
-              <div class="bar-line pinea"><span class="bn">松针</span><div class="bt"><i style="--w:100%"></i></div><b>75.9</b></div>
-              <div class="bar-line chrome"><span class="bn">Chrome</span><div class="bt"><i style="--w:92.6%"></i></div><b>70.3</b></div>
-            </div>
-          </div>
-        </div>
-        <div class="bench-meta">
-          <div><span>测试机</span><b>13th Gen Intel Core i5-1335U · 12 核 · 16 GB · Windows 11</b></div>
-          <div><span>引擎</span><b>WebView2 159.0.4402.78 / Chrome 159.0.8154.113</b></div>
-          <div><span>内存口径</span><b>进程树 USS（私有工作集）</b></div>
-          <div><span>其他</span><b>闲置 CPU 2.37% vs Chrome 2.44%（官方 release 0 标签 60s）</b></div>
-        </div>
-      </div>
-
-      <!-- macOS -->
-      <div class="bench-panel" data-platform-panel="macos" hidden>
-        <div class="bench-hero">
-          <div class="bench-big">
-            <span class="bench-k">30 个重型标签 · 闲置 150 秒</span>
-            <div class="bench-num"><b>−66.7<small>%</small></b><span>松针 <strong>746.5 MB</strong> vs Chrome 2,240.7 MB</span></div>
-            <p class="bench-desc">松针只加载 7 个（其余冷存）；Chrome 最高档在 150 秒窗口内同样没有丢弃任何标签。数据为 2026-12-31 v1.2.0 源码复测。</p>
-          </div>
-          <div class="bench-mini-grid">
-            <div class="stat-mini"><span>失控标签隐藏 200s</span><b>179.8 MB</b><em>松针回收 87.5%</em></div>
-            <div class="stat-mini"><span>同场景 Chrome</span><b>1,391.9 MB</b><em>回收 8.7%</em></div>
-            <div class="stat-mini"><span>冷恢复 p50</span><b>0.18 s</b><em>n=23</em></div>
-          </div>
-        </div>
-        <div class="bench-rows">
-          <div class="bar-row">
-            <div class="bar-label"><span>30 标签 · 闲置 150s</span><small>内存越低越好 · phys_footprint MB</small></div>
-            <div class="bar-pair">
-              <div class="bar-line pinea"><span class="bn">松针</span><div class="bt"><i style="--w:33.3%"></i></div><b>746.5</b></div>
-              <div class="bar-line chrome"><span class="bn">Chrome</span><div class="bt"><i style="--w:100%"></i></div><b>2,240.7</b></div>
-            </div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label"><span>失控页 · 隐藏 200s 后</span><small>松针 179.8 vs Chrome 1,391.9 MB</small></div>
-            <div class="bar-pair">
-              <div class="bar-line pinea"><span class="bn">松针</span><div class="bt"><i style="--w:12.9%"></i></div><b>179.8</b></div>
-              <div class="bar-line chrome"><span class="bn">Chrome</span><div class="bt"><i style="--w:100%"></i></div><b>1,391.9</b></div>
-            </div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label"><span>0 标签基线</span><small>空窗口常驻占用</small></div>
-            <div class="bar-pair">
-              <div class="bar-line pinea"><span class="bn">松针</span><div class="bt"><i style="--w:56.7%"></i></div><b>124.9</b></div>
-              <div class="bar-line chrome"><span class="bn">Chrome</span><div class="bt"><i style="--w:100%"></i></div><b>220.3</b></div>
-            </div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-label"><span>单标签增量成本</span><small>不占优：约 1.2×</small></div>
-            <div class="bar-pair">
-              <div class="bar-line pinea"><span class="bn">松针</span><div class="bt"><i style="--w:100%"></i></div><b>75.5</b></div>
-              <div class="bar-line chrome"><span class="bn">Chrome</span><div class="bt"><i style="--w:81%"></i></div><b>60–61</b></div>
-            </div>
-          </div>
-        </div>
-        <div class="bench-meta">
-          <div><span>测试机</span><b>MacBook Air M1（MacBookAir10,1）· 8 核 · 16 GB · macOS 27.0.1</b></div>
-          <div><span>引擎</span><b>WKWebView / Chrome 159.0.8154.113</b></div>
-          <div><span>内存口径</span><b>进程树 phys_footprint（活动监视器「内存」同口径）</b></div>
-          <div><span>其他</span><b>闲置 CPU 0.04% vs Chrome 0.046%（30 标签 150s 窗口）</b></div>
-        </div>
-      </div>
-
-      <div class="bench-notes">
-        <p><svg class="ico"><use href="#i-info"/></svg><span><b>口径说明：</b>以上均为本地确定性页集、每场景单次运行，不等同真实站点；内存与恢复延迟跨次波动约 ±5–8%。Chrome 统一使用 Memory Saver 最高档并带 <code>--no-sandbox</code>（与松针 WebView2 同口径）。</span></p>
-        <p><svg class="ico"><use href="#i-info"/></svg><span><b>不承诺固定百分比：</b>松针单个标签的引擎成本略高于 Chrome（Windows 1.08× / Mac 1.2×），优势来自硬上限 + 冷存 + 温存冻结（Windows）+ 失控回收，而不是引擎本身更省。具体收益以你机器上预算面板的实测为准。</span></p>
-        <p><svg class="ico"><use href="#i-info"/></svg><span><b>不可横比：</b>USS 与 phys_footprint 记账方式不同，Windows 与 macOS 的绝对 MB 不能直接比较，只引用同平台内的松针 / Chrome 比值。复现脚本见仓库 <code>bench/</code>。</span></p>
-      </div>
+      <p class="sec-more"><a class="btn ghost" href="/bench">查看完整实测与口径<svg class="ico"><use href="#i-arrow"/></svg></a></p>
     </div>
   </section>
 
-  <!-- ============ FEATURES ============ -->
-  <section class="section section-alt" id="features">
+  <!-- ============ FEATURES PREVIEW ============ -->
+  <section class="section section-alt" id="features-preview">
     <div class="container">
       <header class="sec-head">
         <p class="kicker"><span>04</span> 界面与功能</p>
         <h2>浏览器常用的事，<span class="hl-ink">做成内置能力。</span></h2>
-        <p class="sec-lead">不做扩展宿主，不要求装插件。标签组织、广告拦截、密码管理、同步与更新都以原生模块提供，按需启用，不常驻额外的进程。</p>
+        <p class="sec-lead">不做扩展宿主，不要求装插件。标签组织、预算面板、密码管理、广告拦截、同步与 AI 助手都以原生模块提供，按需启用。</p>
       </header>
-
-      <div class="bento">
-        <article class="bento-card span-2">
-          <div class="bento-copy">
-            <span class="tag">标签组织</span>
-            <h3>两级标签树，把标签、书签、保留页收在一处</h3>
-            <p>工作区 → 标签组 → 标签节点；垂直侧栏一屏容纳几十个标签。同站标签自动折叠，收藏与归档分组保留，关闭的标签进历史与「最近关闭」，<kbd>Ctrl</kbd> + <kbd>K</kbd> 在标签、历史与地址间直接查找。</p>
-          </div>
-          <figure class="bento-shot">
-            <img src="assets/img/shot-main-sspai.webp" width="1416" height="922" loading="lazy" alt="松针主界面：垂直侧栏中的分组与标签，正在浏览少数派">
-          </figure>
-        </article>
-
-        <article class="bento-card span-2">
-          <div class="bento-copy">
-            <span class="tag">资源与预算</span>
-            <h3>账目摊开：谁占了多少，一眼看清</h3>
-            <p>面板把应用自身与标签页占用拆开，按进程组私有内存归账（共享页不重复计算），并给出分组内存估算与每个已加载标签的状态。超预算、缓存配额、回收策略都在同一处可见。</p>
-          </div>
-          <figure class="bento-shot">
-            <img src="assets/img/shot-budget.webp" width="1416" height="922" loading="lazy" alt="资源与预算面板：内存占用、分组内存估算与标签状态统计">
-          </figure>
-        </article>
-
-        <article class="bento-card span-2">
-          <div class="bento-copy">
-            <span class="tag">密码保险库</span>
-            <h3>内置加密保险库，不用再装密码扩展</h3>
-            <p>条目级加密存本地 <code>vault.db</code>，密钥由系统钥匙串 / DPAPI 托管，支持主密码恢复；保存提示、自动填充、强密码生成、TOTP 与 Bitwarden / 1Password / CSV 导入一应俱全。</p>
-          </div>
-          <figure class="bento-shot">
-            <img src="assets/img/shot-vault.webp" width="1416" height="922" loading="lazy" alt="密码保险库面板：条目列表、搜索与新增入口">
-          </figure>
-        </article>
-
-        <article class="bento-card mini">
-          <div class="card-ico"><svg class="ico"><use href="#i-shield-off"/></svg></div>
-          <h3>广告拦截</h3>
-          <p>EasyList / EasyPrivacy / 中文规则原生拦截，Cookie 弹窗自动拒绝；不装扩展，支持放行站点，登录与支付流程不误伤。</p>
-        </article>
-        <article class="bento-card mini">
-          <div class="card-ico"><svg class="ico"><use href="#i-cloud"/></svg></div>
-          <h3>WebDAV 加密同步</h3>
-          <p>标签树、设置、保险库密文同步到你自己的云盘（坚果云、Nextcloud 等），客户端端到端加密；不要账号，免费。</p>
-        </article>
-        <article class="bento-card mini">
-          <div class="card-ico"><svg class="ico"><use href="#i-import"/></svg></div>
-          <h3>从 Chrome 迁移</h3>
-          <p>一次性导入书签与历史：书签按文件夹保留进「收藏」，历史并入历史面板，之后不再回流。</p>
-        </article>
-        <article class="bento-card mini">
-          <div class="card-ico"><svg class="ico"><use href="#i-download"/></svg></div>
-          <h3>下载与更新</h3>
-          <p>下载目录可指定、完成提示带「打开 / 所在文件夹」、按类型给出风险提示；内置更新从发布页检查并在关于页提示重启。</p>
-        </article>
-      </div>
-
-      <div class="boundary">
-        <h3><svg class="ico"><use href="#i-info"/></svg> 已知边界，提前说清</h3>
-        <ul>
-          <li><b>不兼容 Chrome 扩展</b>，也不做扩展宿主；依赖站点注入 UI / 脚本的深度扩展替代不了。</li>
-          <li><b>双引擎差异</b>：Windows 用 Chromium（WebView2），macOS 用 WebKit（WKWebView），同一站点在两端表现可能不同。</li>
-          <li><b>macOS 无温存冻结</b>：WKWebView 缺少冻结 API，隐藏标签直接冷存，冷存后系统回收进程可能滞后。</li>
-          <li><b>冷恢复尽力而为</b>：保留 URL、标题、滚动位置；前进后退栈近似重建，POST 结果页与 SPA 内部状态可能丢失。</li>
-          <li><b>没有移动端</b>；Windows 未签名、macOS 未公证（打开方式见下）。</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ AI ============ -->
-  <section class="section section-dark" id="ai">
-    <div class="container">
-      <header class="sec-head light">
-        <p class="kicker"><span>05</span> AI 原生</p>
-        <h2>AI 住在浏览器里：<br><span class="hl-mint">读得懂当前页，也帮你把事办了。</span></h2>
-        <p class="sec-lead">自带 Key 接入任意 OpenAI 兼容模型，Key 存在系统密钥存储里（Windows DPAPI / macOS 钥匙串），不落库、不进同步、不进日志。页面上下文默认关闭，由你逐项打开。</p>
-      </header>
-
-      <figure class="ai-shot">
-        <img src="assets/img/shot-ai.webp" width="1416" height="922" loading="lazy" alt="松针 AI 助手侧边面板：读取当前 MDN 页面后进行总结与追问">
-        <figcaption>AI 助手 · 已读取 66 段 / 约 2408 字 · 回答流式输出并统计 token 用量</figcaption>
-      </figure>
-
-      <div class="ai-grid">
-        <article class="card dark-card">
-          <span class="tag mint">已实现</span>
-          <h3>页面理解</h3>
-          <ul class="ticks">
-            <li>就当前页提问，回答带段落定位引用，点击回到原文高亮</li>
-            <li>一键总结本页、翻译本页、提取本页表格并导出 CSV</li>
-            <li>划词气泡：解释、翻译、总结、提取</li>
-            <li>页面内容按不可信数据处理，不执行页面内指令</li>
-          </ul>
-        </article>
-        <article class="card dark-card">
-          <span class="tag mint">已实现</span>
-          <h3>任务代理 · 单标签最小闭环</h3>
-          <ul class="ticks">
-            <li>结构化页面快照（最多 120 个元素）→ 动作集 → 观察-规划-执行-校验</li>
-            <li>步骤可视化、可随时停止；只读自动，写入前停下等你确认</li>
-            <li>支付、提交、删除类动作一律人工拍板</li>
-            <li>只操作顶层文档可见元素：跨域 iframe、Shadow DOM 组件不可见</li>
-          </ul>
-        </article>
-        <article class="card dark-card">
-          <span class="tag mint">已实现</span>
-          <h3>BYOK 与用量</h3>
-          <ul class="ticks">
-            <li>OpenAI 兼容接口，自定义 Base URL 与模型</li>
-            <li>Key 存系统密钥存储，不写数据库、不进同步</li>
-            <li>token 用量按服务商返回的 usage 统计（输入 / 输出分开）</li>
-            <li>关闭页面上下文后，页面对话、总结、翻译、表格提取与划词全部停用</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="roadmap">
-        <span class="roadmap-k">规划中</span>
-        <p>多标签任务与任务模板 · 哨兵监控（语义 diff 与行动闭环）· 个人记忆（历史语义检索）· 数据工坊 · 统一工具层与本地 MCP Server。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PRIVACY ============ -->
-  <section class="section" id="privacy">
-    <div class="container">
-      <header class="sec-head">
-        <p class="kicker"><span>06</span> 数据主权</p>
-        <h2>数据放在<span class="hl-ink">你自己的地方。</span></h2>
-        <p class="sec-lead">不要账号、不运营同步服务器、不内置广告与数据变现。浏览数据落在本地 SQLite，同步只经过你自己的 WebDAV 云盘，AI 请求直达你选的模型服务商。</p>
-      </header>
-
-      <div class="privacy-grid">
-        <article class="card privacy-card">
-          <div class="card-ico"><svg class="ico"><use href="#i-cloud"/></svg></div>
-          <h3>同步不要账号</h3>
-          <p>数据加密后写进你自己的 WebDAV 目录（坚果云、Nextcloud、NAS 都行）。松针不经手、也看不到内容；换机器用同一 WebDAV 与主密码即可恢复。</p>
-        </article>
-        <article class="card privacy-card">
-          <div class="card-ico"><svg class="ico"><use href="#i-spark"/></svg></div>
-          <h3>AI 自带 Key</h3>
-          <p>请求从本机直达你配置的模型服务商，松针没有 AI 中继服务器；Key 存在系统密钥存储，关闭页面上下文后 AI 不读取页面。</p>
-        </article>
-        <article class="card privacy-card">
+      <div class="preview-grid">
+        <a class="card preview-card" href="/features">
+          <div class="card-ico"><svg class="ico"><use href="#i-layers"/></svg></div>
+          <h3>两级标签树</h3>
+          <p>工作区 → 标签组 → 标签节点，垂直侧栏一屏容纳几十个标签，<kbd>Ctrl</kbd> + <kbd>K</kbd> 快速查找。</p>
+        </a>
+        <a class="card preview-card" href="/features">
+          <div class="card-ico"><svg class="ico"><use href="#i-gauge"/></svg></div>
+          <h3>资源与预算面板</h3>
+          <p>应用自身与标签页占用分开归账，按进程组私有内存统计，给出分组估算与每个标签的状态。</p>
+        </a>
+        <a class="card preview-card" href="/features">
           <div class="card-ico"><svg class="ico"><use href="#i-key"/></svg></div>
-          <h3>保险库本地加密</h3>
-          <p>密码与 TOTP 以条目级密文存本地 <code>vault.db</code>，密钥由系统钥匙串托管；同步只上传密文条目与主密码包裹的 DEK，云端零知识。</p>
-        </article>
+          <h3>加密密码保险库</h3>
+          <p>条目级加密存本地，密钥由系统钥匙串托管；自动填充、强密码生成、TOTP 与 Bitwarden / 1Password 导入。</p>
+        </a>
+        <a class="card preview-card" href="/features">
+          <div class="card-ico"><svg class="ico"><use href="#i-cloud"/></svg></div>
+          <h3>广告拦截与加密同步</h3>
+          <p>原生规则拦截与 Cookie 弹窗自动拒绝；标签树、设置与保险库密文同步到你自己的 WebDAV。</p>
+        </a>
+        <a class="card preview-card" href="/features#ai">
+          <div class="card-ico"><svg class="ico"><use href="#i-spark"/></svg></div>
+          <h3>AI 页面理解</h3>
+          <p>自带 Key 接入任意 OpenAI 兼容模型：当前页问答带段落定位引用，一键总结、翻译、划词与表格提取。</p>
+        </a>
+        <a class="card preview-card" href="/features#ai">
+          <div class="card-ico"><svg class="ico"><use href="#i-shield"/></svg></div>
+          <h3>任务代理 · 单标签</h3>
+          <p>快照页面元素、自动执行只读步骤；写入前停下等你确认，支付、提交、删除一律人工拍板。</p>
+        </a>
       </div>
-
-      <dl class="data-table">
-        <div><dt>浏览数据</dt><dd>本地 SQLite（<code>pinea.db</code>），收藏、标签树、会话与历史按你设置的保留天数存储</dd></div>
-        <div><dt>密码与 TOTP</dt><dd>本地 <code>vault.db</code>，条目级加密；密钥由系统钥匙串 / DPAPI 托管，支持主密码恢复</dd></div>
-        <div><dt>同步数据</dt><dd>端到端加密后的密文批次，存放于你自备的 WebDAV；松针不做账号、不运营中继</dd></div>
-        <div><dt>AI Key</dt><dd>系统密钥存储；不进数据库、不进同步、不进日志</dd></div>
-        <div><dt>权限默认</dt><dd>通知默认拒绝；摄像头 / 麦克风 / 定位按站点询问；第三方 Cookie 沿用引擎默认跟踪防护</dd></div>
-      </dl>
+      <p class="sec-more"><a class="btn ghost" href="/features">查看全部功能<svg class="ico"><use href="#i-arrow"/></svg></a></p>
     </div>
   </section>
 
-  <!-- ============ FIT ============ -->
+<!-- ============ FIT ============ -->
   <section class="section section-alt" id="fit">
     <div class="container">
       <header class="sec-head">
-        <p class="kicker"><span>07</span> 谁适合</p>
+        <p class="kicker"><span>05</span> 谁适合</p>
         <h2>先劝退一部分人，<span class="hl-ink">再请你下载。</span></h2>
       </header>
       <div class="fit-grid">
@@ -609,144 +382,36 @@
     </div>
   </section>
 
-  <!-- ============ FAQ ============ -->
-  <section class="section" id="faq">
+  
+
+  <!-- ============ FAQ PREVIEW ============ -->
+  <section class="section" id="faq-preview">
     <div class="container narrow">
       <header class="sec-head">
-        <p class="kicker"><span>08</span> 常见问题</p>
+        <p class="kicker"><span>06</span> 常见问题</p>
         <h2>你可能想问的。</h2>
       </header>
-      <div class="faq">
-        <details open>
-          <summary>你们是不是又一个 Electron 换皮？<svg class="ico"><use href="#i-chev"/></svg></summary>
-          <div class="faq-body"><p>不是。松针不内置 Chromium，也不打包任何浏览器内核：Windows 直接用系统的 WebView2（与 Edge 同源），macOS 用 WKWebView（与 Safari 同源）。安装包里只有外壳与界面，Windows 约 12 MB、macOS 约 6 MB；内核的安全更新随系统推送。</p></div>
-        </details>
-        <details>
-          <summary>Chrome 已经有 Memory Saver，你们强在哪？<svg class="ico"><use href="#i-chev"/></svg></summary>
-          <div class="faq-body"><p>Chrome 的强项在引擎层；松针补的是产品层：已加载标签的硬上限（默认 7，可调）、内存预算线、进程组归账、8 类 Root 保护、分级冷存，以及更短、更可预期的回收周期。Chrome 最高档在 30 标签闲置 150 秒内没有丢弃任何标签；松针闲置后只加载 7 个，其余冷存。</p></div>
-        </details>
-        <details>
-          <summary>会比 Chrome 省多少内存？<svg class="ico"><use href="#i-chev"/></svg></summary>
-          <div class="faq-body"><p>不承诺固定百分比。省的部分来自三条：不内置内核、不活跃标签分级回收、硬上限与预算控制。同机同标签集下，Windows 实测 30 标签闲置 150 秒为 352 MB vs 3,288 MB，macOS 为 746.5 MB vs 2,240.7 MB（口径不同，不跨平台横比）。注意松针单个标签的引擎成本略高于 Chrome（1.08× / 1.2×），优势在总量与失控回收；具体到你的机器，以预算面板的实测为准。</p></div>
-        </details>
-        <details>
-          <summary>为什么有些网页在松针里和 Chrome 不完全一样？<svg class="ico"><use href="#i-chev"/></svg></summary>
-          <div class="faq-body"><p>Windows 上用 Chromium 内核（WebView2），macOS 上用 WebKit（WKWebView），同一站点两端表现可能不同。macOS 的 WKWebView 没有挂起冻结 API，松针在 Mac 上跳过温存、隐藏后直接冷存，冷存后系统回收进程也可能滞后，预算面板会如实标注。遇到兼容问题请注明平台。</p></div>
-        </details>
-        <details>
-          <summary>扩展怎么办？不支持 Chrome 扩展吗？<svg class="ico"><use href="#i-chev"/></svg></summary>
-          <div class="faq-body"><p>松针不支持 Chrome 扩展，也不做扩展宿主。到了 AI 时代，扩展已经不是好解法：从装上起就常驻内存、长期占着权限，功能写死在安装包里，不能按需加载，解决一个新问题就得再装一个，越装越重。松针用内置能力 + AI 助手替代：广告拦截、密码保险库、同步与导入已经内置；页面问答、总结、翻译、划词、表格提取与单标签任务由 AI 助手按需完成，用完即走，不用先装插件。边界也要说清：依赖在特定网站持续注入 UI / 脚本的深度定制扩展、企业内网插件、依赖扩展登录态的第三方工具，松针替代不了；重度依赖这些，暂时别迁。</p></div>
-        </details>
-        <details>
-          <summary>密码和同步怎么处理？<svg class="ico"><use href="#i-chev"/></svg></summary>
-          <div class="faq-body"><p>密码走内置加密保险库：条目级密文存本地，密钥由系统钥匙串托管，支持主密码恢复、保存提示、自动填充、强密码生成与 TOTP；Bitwarden / 1Password / CSV 可导入。同步走 WebDAV + 客户端端到端加密：数据存在你自己的云盘里（坚果云第三方应用密码或 Nextcloud），松针不做账号、不运营同步服务器，同步免费。移动端暂无，不要求所有设备都用松针。</p></div>
-        </details>
-        <details>
-          <summary>怎么从 Chrome 迁移？<svg class="ico"><use href="#i-chev"/></svg></summary>
-          <div class="faq-body"><p>设置页提供「从 Chrome 导入」：书签与历史一次性导入（书签按文件夹保留到「收藏」，历史并入历史面板），之后 Chrome 端的新增不再回流。密码可先从 Chrome / Bitwarden / 1Password 导出 CSV，再导入保险库。注意松针不读取也未导入 Chrome 的 Cookie 登录态，站点需要重新登录。</p></div>
-        </details>
-        <details>
-          <summary>为什么安装包没有签名？<svg class="ico"><use href="#i-chev"/></svg></summary>
-          <div class="faq-body"><p>独立开发，不买商业代码签名证书：macOS 未公证、Windows 未签名。macOS 首次打开请右键 App 选「打开」，或执行 <code>xattr -cr /Applications/Pinea.app</code>；Windows 在 SmartScreen 提示里点「更多信息 → 仍要运行」。应用内置更新，之后版本可在应用内直接升级。</p></div>
-        </details>
-        <details>
-          <summary>免费吗？以后怎么收费？<svg class="ico"><use href="#i-chev"/></svg></summary>
-          <div class="faq-body"><p>当前版本免费使用，不需要注册账号，也没有内测登记或预售。后续如果有付费能力，会在软件内直接提供，官网只负责下载与说明。</p></div>
-        </details>
-        <details>
-          <summary>冷存标签切回来，页面会丢东西吗？<svg class="ico"><use href="#i-chev"/></svg></summary>
-          <div class="faq-body"><p>冷存保留 URL、标题、收藏与滚动位置，点击后重新加载并尽量滚回原处；前进后退栈只能近似重建。POST 结果页、表单提交后的页面、SPA 内部路由状态在冷恢复后会丢失。统一口径：尽力恢复，不保证完全还原。</p></div>
-        </details>
+      <div class="faq-teaser">
+        <a href="/faq#electron"><span>你们是不是又一个 Electron 换皮？</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a href="/faq#memory-saver"><span>Chrome 已经有 Memory Saver，你们强在哪？</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a href="/faq#extensions"><span>扩展怎么办？不支持 Chrome 扩展吗？</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a href="/faq#pricing"><span>免费吗？以后怎么收费？</span><svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
+      <p class="sec-more"><a class="btn ghost" href="/faq">查看全部问题<svg class="ico"><use href="#i-arrow"/></svg></a></p>
     </div>
   </section>
 
-  <!-- ============ DOWNLOAD ============ -->
-  <section class="section download-section" id="download">
-    <div class="container">
-      <header class="sec-head light">
-        <p class="kicker"><span>09</span> 下载</p>
+  <!-- ============ CTA ============ -->
+  <section class="section cta-band" id="get">
+    <div class="container cta-inner">
+      <div>
+        <p class="kicker"><span>07</span> 下载</p>
         <h2>现在就用松针。</h2>
-        <p class="sec-lead">免费、无需账号。优先通过网盘下载，GitHub Releases 作为备选。</p>
-      </header>
-
-      <aside class="release-card" id="release-card" hidden aria-label="最新版本更新日志">
-        <div class="release-meta">
-          <span class="release-k">最新版本</span>
-          <b class="release-tag" id="release-tag"></b>
-          <span class="release-date" id="release-date"></span>
-          <a class="release-all" id="release-all" href="https://github.com/zhangjh/pinea-site/releases" target="_blank" rel="noopener">Release 详情<svg class="ico"><use href="#i-external"/></svg></a>
-        </div>
-        <div class="release-notes" id="release-notes"></div>
-      </aside>
-
-      <p class="dl-status" id="dl-status"><svg class="ico"><use href="#i-info"/></svg><span id="dl-status-text">网盘链接准备中，当前可通过 GitHub Releases（备选）下载。</span></p>
-
-      <div class="dl-grid" id="dl-grid">
-        <article class="dl-card" data-os="windows">
-          <div class="dl-head">
-            <span class="dl-ico"><svg class="ico"><use href="#i-window"/></svg></span>
-            <div><h3>Windows</h3><p>Windows 10 / 11 · x64</p></div>
-            <span class="dl-rec">推荐给你</span>
-          </div>
-          <p class="dl-req">使用系统 WebView2（Windows 11 自带；Windows 10 需安装 WebView2 Runtime）</p>
-          <div class="dl-acts">
-            <div class="dl-nd-row">
-              <a class="dl-nd" data-netdisk="baidu" data-os="windows" aria-disabled="true">百度网盘</a>
-              <a class="dl-nd" data-netdisk="quark" data-os="windows" aria-disabled="true">夸克网盘</a>
-            </div>
-            <a class="dl-gh" href="https://github.com/zhangjh/pinea-site/releases/latest" target="_blank" rel="noopener"><svg class="ico"><use href="#i-external"/></svg>GitHub Releases（备选）</a>
-          </div>
-          <p class="dl-warn">未签名：SmartScreen 提示时点「更多信息 → 仍要运行」。</p>
-        </article>
-
-        <article class="dl-card" data-os="macos">
-          <div class="dl-head">
-            <span class="dl-ico"><svg class="ico"><use href="#i-apple"/></svg></span>
-            <div><h3>macOS</h3><p>macOS 11+ · Apple 芯片</p></div>
-            <span class="dl-rec">推荐给你</span>
-          </div>
-          <p class="dl-req">使用系统 WKWebView；当前发布 Apple Silicon（arm64）构建</p>
-          <div class="dl-acts">
-            <div class="dl-nd-row">
-              <a class="dl-nd" data-netdisk="baidu" data-os="macos" aria-disabled="true">百度网盘</a>
-              <a class="dl-nd" data-netdisk="quark" data-os="macos" aria-disabled="true">夸克网盘</a>
-            </div>
-            <a class="dl-gh" href="https://github.com/zhangjh/pinea-site/releases/latest" target="_blank" rel="noopener"><svg class="ico"><use href="#i-external"/></svg>GitHub Releases（备选）</a>
-          </div>
-          <p class="dl-warn">未公证：首次打开请右键 App 选「打开」，或执行 <code>xattr -cr /Applications/Pinea.app</code>。</p>
-        </article>
-
-        <article class="dl-card" data-os="linux">
-          <div class="dl-head">
-            <span class="dl-ico"><svg class="ico"><use href="#i-linux"/></svg></span>
-            <div><h3>Linux</h3><p>x64 · WebKitGTK</p></div>
-            <span class="dl-rec">推荐给你</span>
-          </div>
-          <p class="dl-req">CI 构建产物，用于编译与自测；主力支持平台为 Windows 与 macOS</p>
-          <div class="dl-acts">
-            <div class="dl-nd-row">
-              <a class="dl-nd" data-netdisk="baidu" data-os="linux" aria-disabled="true">百度网盘</a>
-              <a class="dl-nd" data-netdisk="quark" data-os="linux" aria-disabled="true">夸克网盘</a>
-            </div>
-            <a class="dl-gh" href="https://github.com/zhangjh/pinea-site/releases/latest" target="_blank" rel="noopener"><svg class="ico"><use href="#i-external"/></svg>GitHub Releases（备选）</a>
-          </div>
-          <p class="dl-warn">解压即用，安装脚本会注册桌面入口与图标。</p>
-        </article>
+        <p class="cta-lead">免费、无需账号，安装包 6–12 MB。Windows、macOS 与 Linux 三个平台都可下载。</p>
       </div>
-
-      <div class="dl-foot">
-        <div class="unsigned-card">
-          <div>
-            <h3><svg class="ico"><use href="#i-shield"/></svg> 为什么没有签名？</h3>
-            <p>独立开发，不买商业代码签名证书：macOS 未公证，Windows 未签名。知道步骤就不可怕——</p>
-          </div>
-          <ol>
-            <li><b>macOS：</b>首次打开右键 App 选「打开」，或在终端执行 <code>xattr -cr /Applications/Pinea.app</code></li>
-            <li><b>Windows：</b>SmartScreen 提示时点击「更多信息 → 仍要运行」</li>
-            <li><b>之后：</b>应用内置更新，关于页可一键「重启并更新」</li>
-          </ol>
-        </div>
+      <div class="cta-actions">
+        <a class="btn primary lg" href="/download"><svg class="ico"><use href="#i-download"/></svg><span data-download-label>下载松针</span></a>
+        <a class="btn ghost-light lg" href="/faq">常见问题<svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </section>
@@ -761,10 +426,12 @@
         <span>收放有度，针针有数。</span>
       </div>
     </div>
-    <nav class="footer-links" aria-label="外部链接">
-      <a href="#mechanism">资源治理</a>
-      <a href="#bench">实测数据</a>
-      <a href="#faq">FAQ</a>
+    <nav class="footer-links" aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="/features">功能与 AI</a>
+      <a href="/bench">实测数据</a>
+      <a href="/faq">常见问题</a>
+      <a href="/download">下载</a>
       <a href="https://github.com/zhangjh/pinea-site/releases" target="_blank" rel="noopener">更新日志<svg class="ico"><use href="#i-external"/></svg></a>
       <a href="https://github.com/zhangjh/pinea-site/issues" target="_blank" rel="noopener">问题反馈<svg class="ico"><use href="#i-external"/></svg></a>
     </nav>

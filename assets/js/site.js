@@ -28,6 +28,19 @@
     });
   }
 
+  /* ---------------- 从首页 / 站内链接跳到 FAQ 某一条时自动展开 ---------------- */
+  function openHashFaq() {
+    var id = (window.location.hash || '').slice(1);
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') {
+      el.open = true;
+      if (el.scrollIntoView) el.scrollIntoView({ block: 'start' });
+    }
+  }
+  window.addEventListener('hashchange', openHashFaq);
+  openHashFaq();
+
   /* ---------------- 滚动出现 ---------------- */
   if ('IntersectionObserver' in window && !reduceMotion) {
     var revealTargets = $$('.sec-head, .pain-card, .gc-panel, .sim-card, .mech-card, .video-card, .bench-switch, .bench-panel, .bench-notes, .bento-card, .boundary, .ai-shot, .dark-card, .roadmap, .privacy-card, .data-table, .fit-card, .faq, .dl-card, .dl-foot');
@@ -177,8 +190,9 @@
   if (OS) {
     var rec = $('.dl-card[data-os="' + OS + '"]');
     if (rec) rec.classList.add('is-rec');
-    var heroBtn = $('#hero-download-label');
-    if (heroBtn) heroBtn.textContent = '下载 ' + OS_LABEL[OS] + ' 版';
+    $$('[data-download-label]').forEach(function (el) {
+      el.textContent = '下载 ' + OS_LABEL[OS] + ' 版';
+    });
   } else {
     var winCard = $('.dl-card[data-os="windows"]');
     if (winCard) winCard.classList.add('is-rec');
@@ -220,39 +234,104 @@
     statusText.textContent = pendingNames + '链接准备中，可先使用 ' + readyNames + ' 或 GitHub Releases（备选）下载。';
   })();
 
-  // 最新 Release 更新日志：由 scripts/sync-release.mjs 从 Releases Atom 源生成 assets/data/release.json。
-  // 页面不再请求 GitHub API；读取失败时直接不展示更新日志，不使用默认兜底版本说明。
-  var RELEASE_DATA = 'assets/data/release.json';
-  var NOTES_TAGS = { P: 1, BR: 1, UL: 1, OL: 1, LI: 1, STRONG: 1, B: 1, EM: 1, I: 1, CODE: 1, PRE: 1, A: 1, H3: 1, H4: 1, BLOCKQUOTE: 1, HR: 1 };
-  var NOTES_DROP = { SCRIPT: 1, STYLE: 1, IFRAME: 1, OBJECT: 1, EMBED: 1, TEMPLATE: 1, NOSCRIPT: 1, SVG: 1, MATH: 1, FORM: 1, INPUT: 1, BUTTON: 1, TEXTAREA: 1, SELECT: 1 };
+  // 最新 Release 更新日志：运行时请求同源 Pages Function /api/latest-release，
+  // 由服务端携带 GITHUB_TOKEN 实时读取 GitHub Releases（边缘缓存 60 秒），发版无需重新部署。
+  // 读取失败时不展示更新日志，也不更新版本号，不使用默认兜底版本说明。
+  var RELEASE_API = '/api/latest-release';
+  var RELEASE_TIMEOUT = 12000;
 
-  function sanitizeNotes(html, target) {
-    var parsed = new DOMParser().parseFromString('<div id="release-notes-root">' + html + '</div>', 'text/html');
-    var root = parsed.getElementById('release-notes-root');
-    if (!root) return;
-    function clean(node) {
-      var frag = document.createDocumentFragment();
-      Array.prototype.forEach.call(node.childNodes, function (n) {
-        if (n.nodeType === 3) { frag.appendChild(document.createTextNode(n.nodeValue)); return; }
-        if (n.nodeType !== 1) return;
-        var tag = n.tagName;
-        if (NOTES_DROP[tag]) return;
-        if (!NOTES_TAGS[tag]) { frag.appendChild(clean(n)); return; }
-        var el = document.createElement(tag.toLowerCase());
-        if (tag === 'A') {
-          var href = n.getAttribute('href') || '';
-          if (/^https?:\/\//i.test(href)) {
-            el.setAttribute('href', href);
-            el.setAttribute('target', '_blank');
-            el.setAttribute('rel', 'noopener');
-          }
-        }
-        el.appendChild(clean(n));
-        frag.appendChild(el);
-      });
-      return frag;
+  function extractUpdateNotes(body) {
+    var lines = String(body || '').split(/\r?\n/);
+    var sep = -1;
+    for (var i = 0; i < lines.length; i++) {
+      if (/^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/.test(lines[i])) { sep = i; break; }
     }
-    target.appendChild(clean(root));
+    var out = sep === -1 ? lines : lines.slice(0, sep);
+    while (out.length) {
+      var first = out[0].trim();
+      if (!first || /^#{1,2}\s/.test(first)) { out.shift(); continue; }
+      break;
+    }
+    while (out.length && !out[out.length - 1].trim()) out.pop();
+    return out.join('\n').trim();
+  }
+
+  // 把 Release Notes 的轻量 Markdown 直接渲染成 DOM（只用 textContent，不解析原始 HTML）。
+  function appendInline(parent, text) {
+    var re = /(`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\((https?:\/\/[^)\s]+)\))/g;
+    var last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+      if (m[2] !== undefined) {
+        var code = document.createElement('code');
+        code.textContent = m[2];
+        parent.appendChild(code);
+      } else if (m[3] !== undefined) {
+        var strong = document.createElement('strong');
+        strong.textContent = m[3];
+        parent.appendChild(strong);
+      } else if (m[4] !== undefined) {
+        var a = document.createElement('a');
+        a.textContent = m[4];
+        a.href = m[5];
+        a.target = '_blank';
+        a.rel = 'noopener';
+        parent.appendChild(a);
+      }
+      last = re.lastIndex;
+    }
+    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  function renderMarkdown(md, target) {
+    var lines = String(md || '').split(/\r?\n/);
+    var list = null, listType = '', para = [];
+    function flushPara() {
+      if (!para.length) return;
+      var p = document.createElement('p');
+      appendInline(p, para.join(' '));
+      target.appendChild(p);
+      para = [];
+    }
+    function closeList() { list = null; listType = ''; }
+    lines.forEach(function (raw) {
+      var trimmed = raw.trim();
+      if (!trimmed) { flushPara(); closeList(); return; }
+      var hm = trimmed.match(/^(#{3,6})\s+(.*)$/);
+      if (hm) {
+        flushPara(); closeList();
+        var h = document.createElement(hm[1].length <= 3 ? 'h3' : 'h4');
+        appendInline(h, hm[2]);
+        target.appendChild(h);
+        return;
+      }
+      var ul = trimmed.match(/^[-*+]\s+(.*)$/);
+      var ol = trimmed.match(/^\d+[.)]\s+(.*)$/);
+      if (ul || ol) {
+        flushPara();
+        var type = ol ? 'OL' : 'UL';
+        if (!list || listType !== type) {
+          list = document.createElement(type === 'OL' ? 'ol' : 'ul');
+          listType = type;
+          target.appendChild(list);
+        }
+        var li = document.createElement('li');
+        appendInline(li, (ol || ul)[1]);
+        list.appendChild(li);
+        return;
+      }
+      if (/^>\s?/.test(trimmed)) {
+        flushPara(); closeList();
+        var bq = document.createElement('blockquote');
+        appendInline(bq, trimmed.replace(/^>\s?/, ''));
+        target.appendChild(bq);
+        return;
+      }
+      closeList();
+      para.push(trimmed);
+    });
+    flushPara();
+    return target.childNodes.length > 0;
   }
 
   function formatDate(iso) {
@@ -262,32 +341,41 @@
   }
 
   function applyRelease(rel) {
-    if (!rel || !rel.tag) return;
+    if (!rel || !rel.tag_name) return;
+    var tag = String(rel.tag_name);
+    $$('[data-latest-version]').forEach(function (el) { el.textContent = tag; });
     var card = $('#release-card');
     if (!card) return;
     var tagEl = $('#release-tag');
     var dateEl = $('#release-date');
     var allEl = $('#release-all');
     var notesEl = $('#release-notes');
-    if (tagEl) tagEl.textContent = rel.tag;
-    if (dateEl) dateEl.textContent = rel.updated ? formatDate(rel.updated) : '';
-    if (allEl && /^https?:\/\//i.test(rel.url || '')) allEl.href = rel.url;
+    if (tagEl) tagEl.textContent = tag;
+    if (dateEl) dateEl.textContent = rel.published_at ? formatDate(rel.published_at) : (rel.updated_at ? formatDate(rel.updated_at) : '');
+    if (allEl && /^https?:\/\//i.test(rel.html_url || '')) allEl.href = rel.html_url;
     if (notesEl) {
       notesEl.textContent = '';
-      if (rel.notesHtml) {
-        sanitizeNotes(String(rel.notesHtml), notesEl);
-        notesEl.hidden = !notesEl.childNodes.length;
-      } else {
-        notesEl.hidden = true;
-      }
+      var notes = extractUpdateNotes(rel.body);
+      var ok = notes ? renderMarkdown(notes, notesEl) : false;
+      notesEl.hidden = !ok;
     }
     card.hidden = false;
   }
 
-  if (window.fetch && window.DOMParser) {
-    fetch(RELEASE_DATA, { cache: 'no-cache' })
+  (function loadRelease() {
+    if (!window.fetch) return;
+    var card = $('#release-card');
+    var versions = $$('[data-latest-version]');
+    if (!card && !versions.length) return;
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, RELEASE_TIMEOUT);
+    fetch(RELEASE_API, {
+      headers: { Accept: 'application/json' },
+      cache: 'no-cache',
+      signal: controller ? controller.signal : undefined
+    })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(applyRelease)
-      .catch(function () { /* 读取失败：不展示更新日志，也不显示兜底版本说明 */ });
-  }
+      .then(function (rel) { clearTimeout(timer); applyRelease(rel); })
+      .catch(function () { clearTimeout(timer); /* 失败：不显示更新日志，也不作兜底说明 */ });
+  })();
 })();

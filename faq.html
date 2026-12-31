@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>常见问题 — 松针 Pinea</title>
+<meta name="description" content="松针是不是 Electron 换皮、和 Chrome Memory Saver 的区别、能省多少内存、为什么不支持 Chrome 扩展、密码与同步怎么处理、安装包为什么未签名、是否免费：常见问题解答。">
+<meta name="theme-color" content="#f6f4ee">
+<link rel="canonical" href="https://pinea.zhangjh.cn/faq">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="松针 Pinea">
+<meta property="og:title" content="常见问题 — 松针 Pinea">
+<meta property="og:description" content="松针是不是 Electron 换皮、和 Chrome Memory Saver 的区别、能省多少内存、为什么不支持 Chrome 扩展、密码与同步怎么处理、安装包为什么未签名、是否免费：常见问题解答。">
+<meta property="og:url" content="https://pinea.zhangjh.cn/faq">
+<meta property="og:image" content="https://pinea.zhangjh.cn/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "你们是不是又一个 Electron 换皮？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不是。松针不内置 Chromium，也不打包任何浏览器内核：Windows 直接用系统的 WebView2（与 Edge 同源），macOS 用 WKWebView（与 Safari 同源）。安装包里只有外壳与界面，Windows 约 12 MB、macOS 约 6 MB；内核的安全更新随系统推送。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Chrome 已经有 Memory Saver，你们强在哪？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chrome 的强项在引擎层；松针补的是产品层：已加载标签的硬上限（默认 7，可调）、内存预算线、进程组归账、8 类 Root 保护、分级冷存，以及更短、更可预期的回收周期。Chrome 最高档在 30 标签闲置 150 秒内没有丢弃任何标签；松针闲置后只加载 7 个，其余冷存。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "会比 Chrome 省多少内存？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不承诺固定百分比。省的部分来自三条：不内置内核、不活跃标签分级回收、硬上限与预算控制。同机同标签集下，Windows 实测 30 标签闲置 150 秒为 352 MB vs 3,288 MB，macOS 为 746.5 MB vs 2,240.7 MB（口径不同，不跨平台横比）。注意松针单个标签的引擎成本略高于 Chrome（1.08× / 1.2×），优势在总量与失控回收；具体到你的机器，以预算面板的实测为准。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么有些网页在松针里和 Chrome 不完全一样？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Windows 上用 Chromium 内核（WebView2），macOS 上用 WebKit（WKWebView），同一站点两端表现可能不同。macOS 的 WKWebView 没有挂起冻结 API，松针在 Mac 上跳过温存、隐藏后直接冷存，冷存后系统回收进程也可能滞后，预算面板会如实标注。遇到兼容问题请注明平台。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "扩展怎么办？不支持 Chrome 扩展吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "松针不支持 Chrome 扩展，也不做扩展宿主。到了 AI 时代，扩展已经不是好解法：从装上起就常驻内存、长期占着权限，功能写死在安装包里，不能按需加载，解决一个新问题就得再装一个，越装越重。松针用内置能力 + AI 助手替代：广告拦截、密码保险库、同步与导入已经内置；页面问答、总结、翻译、划词、表格提取与单标签任务由 AI 助手按需完成，用完即走，不用先装插件。边界也要说清：依赖在特定网站持续注入 UI / 脚本的深度定制扩展、企业内网插件、依赖扩展登录态的第三方工具，松针替代不了；重度依赖这些，暂时别迁。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "密码和同步怎么处理？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "密码走内置加密保险库：条目级密文存本地，密钥由系统钥匙串托管，支持主密码恢复、保存提示、自动填充、强密码生成与 TOTP；Bitwarden / 1Password / CSV 可导入。同步走 WebDAV + 客户端端到端加密：数据存在你自己的云盘里（坚果云第三方应用密码或 Nextcloud），松针不做账号、不运营同步服务器，同步免费。移动端暂无，不要求所有设备都用松针。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "怎么从 Chrome 迁移？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "设置页提供「从 Chrome 导入」：书签与历史一次性导入（书签按文件夹保留到「收藏」，历史并入历史面板），之后 Chrome 端的新增不再回流。密码可先从 Chrome / Bitwarden / 1Password 导出 CSV，再导入保险库。注意松针不读取也未导入 Chrome 的 Cookie 登录态，站点需要重新登录。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么安装包没有签名？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "独立开发，不买商业代码签名证书：macOS 未公证、Windows 未签名。macOS 首次打开请右键 App 选「打开」，或执行 xattr -cr /Applications/Pinea.app；Windows 在 SmartScreen 提示里点「更多信息 → 仍要运行」。应用内置更新，之后版本可在应用内直接升级。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "免费吗？以后怎么收费？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "当前版本免费使用，不需要注册账号，也没有内测登记或预售。后续如果有付费能力，会在软件内直接提供，官网只负责下载与说明。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "冷存标签切回来，页面会丢东西吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "冷存保留 URL、标题、收藏与滚动位置，点击后重新加载并尽量滚回原处；前进后退栈只能近似重建。POST 结果页、表单提交后的页面、SPA 内部路由状态在冷恢复后会丢失。统一口径：尽力恢复，不保证完全还原。"
+      }
+    }
+  ]
+}
+</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 15a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m12 14 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="14" r="1.6" fill="currentColor"/><path d="M5 18h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 4 8 4-8 4-8-4 8-4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m4 12 8 4 8-4M4 16l8 4 8-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9 5l3 2 3-2M9 19l3-2 3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-znode" viewBox="0 0 24 24"><path d="M12 3.5 19 7.5v9L12 20.5 5 16.5v-9l7-4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m5 7.5 7 4 7-4M12 11.5v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6v6c0 4.2-2.8 7-7 8.5-4.2-1.5-7-4.3-7-8.5V6l7-2.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.8 12 2.3 2.3 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8.5" cy="14.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m11.2 12 8.3-8.3M16 7.2l2.4 2.4M13.8 9.4l1.9 1.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.5 18.5h9.2a4 4 0 0 0 .5-7.97A5.6 5.6 0 0 0 6.7 9.4a4.6 4.6 0 0 0 .8 9.1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 11.5v4m0 0-1.8-1.8M12 15.5l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5c.7 4.7 2.8 6.8 7.5 7.5-4.7.7-6.8 2.8-7.5 7.5-.7-4.7-2.8-6.8-7.5-7.5 4.7-.7 6.8-2.8 7.5-7.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18.5 16.5c.3 1.8 1.2 2.7 3 3-1.8.3-2.7 1.2-3 3-.3-1.8-1.2-2.7-3-3 1.8-.3 2.7-1.2 3-3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield-off" viewBox="0 0 24 24"><path d="M12 3.5 19 6v6c0 4.2-2.8 7-7 8.5-4.2-1.5-7-4.3-7-8.5V6l7-2.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M19 9a7.5 7.5 0 0 0-13.4-3M5 15a7.5 7.5 0 0 0 13.4 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M19 4v5h-5M5 20v-5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9h17M7 6.8h.01M9.8 6.8h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M15.8 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.9-.9-3.1-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 3 2.3 1.2 0 1.6-.8 3.1-.8 1.4 0 1.8.8 3.1.8 1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.8-1.1-2.8-4.2ZM13.5 5.9c.6-.8 1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.7-1.2Z" fill="currentColor"/></symbol>
+  <symbol id="i-linux" viewBox="0 0 24 24"><path d="M12 3.5c-2.3 0-3.4 2-3.4 4.3 0 1.4.3 2.3-.4 3.5-.9 1.5-2.4 3.2-2.4 5.1 0 1.6 1.1 2.4 2.5 2.2.6 1 1.9 1.6 3.7 1.6s3.1-.6 3.7-1.6c1.4.2 2.5-.6 2.5-2.2 0-1.9-1.5-3.6-2.4-5.1-.7-1.2-.4-2.1-.4-3.5 0-2.3-1.1-4.3-3.4-4.3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10.7" cy="8.4" r=".9" fill="currentColor"/><circle cx="13.3" cy="8.4" r=".9" fill="currentColor"/><path d="M10.5 11.2c.9.8 2.1.8 3 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M9.5 6H6.8A1.8 1.8 0 0 0 5 7.8v9.4A1.8 1.8 0 0 0 6.8 19h9.4a1.8 1.8 0 0 0 1.8-1.8V14.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m7.5 10 2.5 2-2.5 2M12.5 14h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.5M12 7.7h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="site-header" id="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="松针 Pinea 首页">
+      <img src="assets/img/logo-mark.svg" alt="" width="30" height="30">
+      <span class="brand-name">松针 <em>Pinea</em></span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="主导航">
+      <a href="/#mechanism">资源治理</a>
+      <a href="/bench">实测数据</a>
+      <a href="/features">功能</a>
+      <a href="/features#ai">AI</a>
+      <a href="/faq" aria-current="page">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn sm primary" href="/download">
+        <svg class="ico"><use href="#i-download"/></svg><span>下载</span>
+      </a>
+      <button class="nav-burger" id="nav-burger" aria-label="打开导航" aria-expanded="false" aria-controls="nav-links">
+        <svg class="ico"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><span aria-current="page">常见问题</span></nav>
+      <p class="kicker">FAQ</p>
+      <h1>常见问题</h1>
+      <p class="lead">关于内核、内存占用、扩展替代、密码与同步、安装与收费的如实回答。</p>
+    </div>
+  </section>
+
+<!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <div class="container narrow">
+      
+      <div class="faq">
+        <details id="electron" open>
+          <summary>你们是不是又一个 Electron 换皮？<svg class="ico"><use href="#i-chev"/></svg></summary>
+          <div class="faq-body"><p>不是。松针不内置 Chromium，也不打包任何浏览器内核：Windows 直接用系统的 WebView2（与 Edge 同源），macOS 用 WKWebView（与 Safari 同源）。安装包里只有外壳与界面，Windows 约 12 MB、macOS 约 6 MB；内核的安全更新随系统推送。</p></div>
+        </details>
+        <details id="memory-saver">
+          <summary>Chrome 已经有 Memory Saver，你们强在哪？<svg class="ico"><use href="#i-chev"/></svg></summary>
+          <div class="faq-body"><p>Chrome 的强项在引擎层；松针补的是产品层：已加载标签的硬上限（默认 7，可调）、内存预算线、进程组归账、8 类 Root 保护、分级冷存，以及更短、更可预期的回收周期。Chrome 最高档在 30 标签闲置 150 秒内没有丢弃任何标签；松针闲置后只加载 7 个，其余冷存。</p></div>
+        </details>
+        <details id="savings">
+          <summary>会比 Chrome 省多少内存？<svg class="ico"><use href="#i-chev"/></svg></summary>
+          <div class="faq-body"><p>不承诺固定百分比。省的部分来自三条：不内置内核、不活跃标签分级回收、硬上限与预算控制。同机同标签集下，Windows 实测 30 标签闲置 150 秒为 352 MB vs 3,288 MB，macOS 为 746.5 MB vs 2,240.7 MB（口径不同，不跨平台横比）。注意松针单个标签的引擎成本略高于 Chrome（1.08× / 1.2×），优势在总量与失控回收；具体到你的机器，以预算面板的实测为准。</p></div>
+        </details>
+        <details id="engine-diff">
+          <summary>为什么有些网页在松针里和 Chrome 不完全一样？<svg class="ico"><use href="#i-chev"/></svg></summary>
+          <div class="faq-body"><p>Windows 上用 Chromium 内核（WebView2），macOS 上用 WebKit（WKWebView），同一站点两端表现可能不同。macOS 的 WKWebView 没有挂起冻结 API，松针在 Mac 上跳过温存、隐藏后直接冷存，冷存后系统回收进程也可能滞后，预算面板会如实标注。遇到兼容问题请注明平台。</p></div>
+        </details>
+        <details id="extensions">
+          <summary>扩展怎么办？不支持 Chrome 扩展吗？<svg class="ico"><use href="#i-chev"/></svg></summary>
+          <div class="faq-body"><p>松针不支持 Chrome 扩展，也不做扩展宿主。到了 AI 时代，扩展已经不是好解法：从装上起就常驻内存、长期占着权限，功能写死在安装包里，不能按需加载，解决一个新问题就得再装一个，越装越重。松针用内置能力 + AI 助手替代：广告拦截、密码保险库、同步与导入已经内置；页面问答、总结、翻译、划词、表格提取与单标签任务由 AI 助手按需完成，用完即走，不用先装插件。边界也要说清：依赖在特定网站持续注入 UI / 脚本的深度定制扩展、企业内网插件、依赖扩展登录态的第三方工具，松针替代不了；重度依赖这些，暂时别迁。</p></div>
+        </details>
+        <details id="passwords-sync">
+          <summary>密码和同步怎么处理？<svg class="ico"><use href="#i-chev"/></svg></summary>
+          <div class="faq-body"><p>密码走内置加密保险库：条目级密文存本地，密钥由系统钥匙串托管，支持主密码恢复、保存提示、自动填充、强密码生成与 TOTP；Bitwarden / 1Password / CSV 可导入。同步走 WebDAV + 客户端端到端加密：数据存在你自己的云盘里（坚果云第三方应用密码或 Nextcloud），松针不做账号、不运营同步服务器，同步免费。移动端暂无，不要求所有设备都用松针。</p></div>
+        </details>
+        <details id="migrate">
+          <summary>怎么从 Chrome 迁移？<svg class="ico"><use href="#i-chev"/></svg></summary>
+          <div class="faq-body"><p>设置页提供「从 Chrome 导入」：书签与历史一次性导入（书签按文件夹保留到「收藏」，历史并入历史面板），之后 Chrome 端的新增不再回流。密码可先从 Chrome / Bitwarden / 1Password 导出 CSV，再导入保险库。注意松针不读取也未导入 Chrome 的 Cookie 登录态，站点需要重新登录。</p></div>
+        </details>
+        <details id="unsigned">
+          <summary>为什么安装包没有签名？<svg class="ico"><use href="#i-chev"/></svg></summary>
+          <div class="faq-body"><p>独立开发，不买商业代码签名证书：macOS 未公证、Windows 未签名。macOS 首次打开请右键 App 选「打开」，或执行 <code>xattr -cr /Applications/Pinea.app</code>；Windows 在 SmartScreen 提示里点「更多信息 → 仍要运行」。应用内置更新，之后版本可在应用内直接升级。</p></div>
+        </details>
+        <details id="pricing">
+          <summary>免费吗？以后怎么收费？<svg class="ico"><use href="#i-chev"/></svg></summary>
+          <div class="faq-body"><p>当前版本免费使用，不需要注册账号，也没有内测登记或预售。后续如果有付费能力，会在软件内直接提供，官网只负责下载与说明。</p></div>
+        </details>
+        <details id="cold-restore">
+          <summary>冷存标签切回来，页面会丢东西吗？<svg class="ico"><use href="#i-chev"/></svg></summary>
+          <div class="faq-body"><p>冷存保留 URL、标题、收藏与滚动位置，点击后重新加载并尽量滚回原处；前进后退栈只能近似重建。POST 结果页、表单提交后的页面、SPA 内部路由状态在冷恢复后会丢失。统一口径：尽力恢复，不保证完全还原。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <nav class="next-links container" aria-label="相关页面">
+    <a href="/features"><span class="next-k">功能与 AI</span><b>查看内置能力与 AI 助手的完整说明</b><svg class="ico"><use href="#i-arrow"/></svg></a>
+    <a href="/download"><span class="next-k">下载</span><b>获取 Windows / macOS / Linux 安装包</b><svg class="ico"><use href="#i-arrow"/></svg></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="assets/img/logo-mark-light.svg" alt="" width="34" height="34">
+      <div>
+        <b>松针 Pinea</b>
+        <span>收放有度，针针有数。</span>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="/features">功能与 AI</a>
+      <a href="/bench">实测数据</a>
+      <a href="/faq">常见问题</a>
+      <a href="/download">下载</a>
+      <a href="https://github.com/zhangjh/pinea-site/releases" target="_blank" rel="noopener">更新日志<svg class="ico"><use href="#i-external"/></svg></a>
+      <a href="https://github.com/zhangjh/pinea-site/issues" target="_blank" rel="noopener">问题反馈<svg class="ico"><use href="#i-external"/></svg></a>
+    </nav>
+    <p class="footer-copy">© 2026 松针 Pinea · 不内置 Chromium 的桌面浏览器</p>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

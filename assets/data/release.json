@@ -1,7 +1,0 @@
-{
-  "tag": "v1.2.0",
-  "title": "Pinea v1.2.0",
-  "updated": "2026-12-30T03:39:43Z",
-  "url": "https://github.com/zhangjh/pinea-site/releases/tag/v1.2.0",
-  "notesHtml": "<ol>\n<li>AI能力接入</li>\n<li>AI助手场景内置，包括页面问答、总结、划词翻译、表格提取等</li>\n<li>AI Agent任务能力内置</li>\n<li>修复Windows下终端面板打开后无法点击关闭</li>\n<li>收藏夹样式优化</li>\n</ol>"
-}

@@ -4,7 +4,7 @@
 
 松针是一款不内置 Chromium 的桌面浏览器：界面跑在系统 WebView 上，给标签立硬上限、给内存画预算线，不用的标签分三级回收；AI 助手与密码保险库直接内置，数据留在你自己手里。
 
-- 官网：<https://pinea.zhangjh.cn>（静态站，源码即本仓库的 `index.html` 与 `assets/`）
+- 官网：<https://pinea.zhangjh.cn>（多页静态站 + 一个只读 Pages Function 代理）
 - 下载：[Releases](https://github.com/zhangjh/pinea-site/releases)
 - 反馈：[Issues](https://github.com/zhangjh/pinea-site/issues)
 
@@ -59,31 +59,50 @@
 
 ## 官网与部署
 
-本仓库同时是官网仓库：纯静态页，无构建步骤、无服务端、无账号与表单。
+本仓库同时是官网仓库：多页静态站（无账号、无表单、无数据库），只在 Cloudflare Pages 上附带一个只读的 Pages Function 代理，用于运行时实时读取 GitHub Releases。
+
+页面：
+
+| 路径 | 文件 | 内容 |
+|---|---|---|
+| `/` | `index.html` | 首页：定位、痛点与 GC 类比、30 标签模拟器、实测摘要、功能摘要、适合人群、FAQ 入口 |
+| `/features` | `features.html` | 功能与 AI 助手：界面与功能、AI 原生、数据主权 |
+| `/bench` | `bench.html` | 真机实测：Windows / macOS 双平台数据与口径说明 |
+| `/faq` | `faq.html` | 常见问题（含 FAQPage 结构化数据） |
+| `/download` | `download.html` | 最新版本更新日志、三平台下载、未签名安装说明 |
+
+每个页面有独立的 `title` / `description` / `canonical` / Open Graph 与 JSON-LD；Cloudflare Pages 默认启用 clean URL（`/download` 对应 `download.html`，`download.html` 会 308 跳到 `/download`）。
 
 ```
-index.html            单页官网（内嵌 SVG 图标集）
+index.html / features.html / bench.html / faq.html / download.html
 assets/css/site.css   样式
-assets/js/site.js     交互：30 标签模拟器、实测平台切换、OS 识别、网盘按钮、更新日志渲染
-assets/data/release.json  最新版本更新日志（由 scripts/sync-release.mjs 从 Releases Atom 源生成）
-scripts/sync-release.mjs  同步最新 Release 更新日志（读取 github.com/.../releases.atom，不走 API）
+assets/js/site.js     交互：30 标签模拟器、实测平台切换、OS 识别、网盘按钮、实时 Release 渲染
+functions/api/latest-release.js  Pages Function：代理 GitHub Releases API（GITHUB_TOKEN、边缘缓存 60 秒）
 assets/img/           截图（WebP）、封面、图标
 assets/video/demo.mp4 实机演示（11.6s）
+robots.txt / sitemap.xml / manifest.webmanifest
 images/               README 预览截图
 ```
 
-本地预览：在仓库根目录执行 `python -m http.server 8788`，访问 <http://127.0.0.1:8788/>
-
-发版后同步最新更新日志并部署（Cloudflare Pages）：
+本地预览（支持 clean URL 与 Pages Function）：
 
 ```bash
-node scripts/sync-release.mjs      # 读取 https://github.com/zhangjh/pinea-site/releases.atom，写入 assets/data/release.json
+wrangler pages dev . --port 8788
+```
+
+如遇 GitHub 限流，可在仓库根目录创建 `.dev.vars`（已 gitignore）写入 `GITHUB_TOKEN=...`。也可以直接用 `python -m http.server 8788` 预览 `index.html`，但 `/download` 等 clean URL 会 404。
+
+部署（Cloudflare Pages）：
+
+```bash
 wrangler pages deploy . --project-name pinea-site --branch master
 ```
 
-- 官网不请求 GitHub API：`assets/data/release.json` 保存最新 Release 的版本号、日期、链接与 Release Notes（HTML），页面加载本地 JSON 渲染更新日志，并做标签白名单净化。读取失败时不展示更新日志，不使用兜底版本说明。
+- 实时 Release 更新日志：下载页运行时请求同源 `/api/latest-release`，由 Pages Function 在服务端携带 `GITHUB_TOKEN` 请求 `https://api.github.com/repos/zhangjh/pinea-site/releases/latest`，成功响应边缘缓存 60 秒。**发版只需在 GitHub 发布 Release，不需要重新部署网站**；读取失败时不展示更新日志，也不使用兜底版本说明。
+- 首次部署或更换环境时配置 token（只需一次）：`wrangler pages secret put GITHUB_TOKEN --project-name pinea-site`。
 - 下载方式：每个平台优先展示百度网盘 / 夸克网盘按钮，链接配置在 `assets/js/site.js` 的 `NETDISK` 对象中（`baidu`、`quark`，填入后按钮自动启用并隐藏「准备中」提示）；留空时保持占位。GitHub Releases 作为备选入口。
 - 自定义域名 `pinea.zhangjh.cn` 在 Cloudflare Pages 项目中添加后，按提示配置 DNS 解析即可。
+- 新增或改名页面时，同步更新所有页面的导航/页脚链接、`sitemap.xml` 与各页 canonical。
 
 ## 提交 Issue 的注意事项
 
