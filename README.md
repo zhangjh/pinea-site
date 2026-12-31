@@ -75,10 +75,11 @@
 
 ```
 index.html / features.html / bench.html / faq.html / download.html
-assets/css/site.css   样式
-assets/js/site.js     交互：30 标签模拟器、实测平台切换、OS 识别、网盘按钮、实时 Release 渲染
+assets/css/site.<hash>.css   样式（内容哈希文件名，由脚本生成）
+assets/js/site.<hash>.js     交互：30 标签模拟器、实测平台切换、OS 识别、网盘按钮、实时 Release 渲染
 functions/api/latest-release.js  Pages Function：代理 GitHub Releases API（GITHUB_TOKEN、边缘缓存 60 秒）
 functions/_middleware.js          Pages Function 中间件：pinea-site.pages.dev 301 到 pinea.zhangjh.cn
+scripts/hash-assets.mjs   给 CSS/JS 生成内容哈希文件名并同步五页引用
 assets/img/           截图（WebP）、封面、图标
 assets/video/demo.mp4 实机演示（11.6s）
 robots.txt / sitemap.xml / manifest.webmanifest
@@ -105,6 +106,7 @@ wrangler pages deploy . --project-name pinea-site --branch master
 - 站点统计：五个页面 body 末尾加载 51.la SDK 并 `LA.init`（`id`/`ck` 为 `LQimtWHBozlXmgXk`）。下载按钮事件由 `assets/js/site.js` 统一委托上报：`download_baidu`、`download_quark`（仅在网盘链接已配置、可实际跳转时）、`download_github`；SDK 被拦截或未加载时静默跳过。
 - 自定义域名 `pinea.zhangjh.cn` 已绑定并生效；Pages 生产别名 `pinea-site.pages.dev` 由 `functions/_middleware.js` 301 到自定义域名，预览别名 `<hash>.pinea-site.pages.dev` 保留直连。站内资源一律用相对路径，canonical / OG / sitemap / JSON-LD 统一写 `https://pinea.zhangjh.cn`，不要再引用 `pages.dev`。
 - 新增或改名页面时，同步更新所有页面的导航/页脚链接、`sitemap.xml` 与各页 canonical。
+- 静态资源缓存：Pages 对静态资源强制 `Cache-Control: public, max-age=14400, must-revalidate`（Functions 改不动，`_headers` 也不作用于 Functions 响应），HTML 则是 `max-age=0`。因此 CSS/JS 必须用内容哈希文件名，避免部署后浏览器用旧缓存配新 HTML（首次改造时页面还短暂出现过「新 HTML 配旧 CSS」）。**改完 CSS/JS 后运行 `node scripts/hash-assets.mjs`**：按内容重命名 `assets/css/site.<hash>.css`、`assets/js/site.<hash>.js` 并同步五个页面的引用，再部署即可；脚本幂等，未改动时不会改任何文件。
 
 ## 提交 Issue 的注意事项
 
