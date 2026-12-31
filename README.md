@@ -101,6 +101,7 @@ wrangler pages deploy . --project-name pinea-site --branch master
 - 实时 Release 更新日志：下载页运行时请求同源 `/api/latest-release`，由 Pages Function 在服务端携带 `GITHUB_TOKEN` 请求 `https://api.github.com/repos/zhangjh/pinea-site/releases/latest`，成功响应边缘缓存 60 秒。**发版只需在 GitHub 发布 Release，不需要重新部署网站**；读取失败时不展示更新日志，也不使用兜底版本说明。
 - 首次部署或更换环境时配置 token（只需一次）：`wrangler pages secret put GITHUB_TOKEN --project-name pinea-site`。
 - 下载方式：每个平台优先展示百度网盘 / 夸克网盘按钮，链接配置在 `assets/js/site.js` 的 `NETDISK` 对象中（`baidu`、`quark`，填入后按钮自动启用并隐藏「准备中」提示）；留空时保持占位。GitHub Releases 作为备选入口。
+- 站点统计：五个页面 body 末尾加载 51.la SDK 并 `LA.init`（`id`/`ck` 为 `LQimtWHBozlXmgXk`）。下载按钮事件由 `assets/js/site.js` 统一委托上报：`download_baidu`、`download_quark`（仅在网盘链接已配置、可实际跳转时）、`download_github`；SDK 被拦截或未加载时静默跳过。
 - 自定义域名 `pinea.zhangjh.cn` 在 Cloudflare Pages 项目中添加后，按提示配置 DNS 解析即可。
 - 新增或改名页面时，同步更新所有页面的导航/页脚链接、`sitemap.xml` 与各页 canonical。
 
