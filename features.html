@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>功能与 AI 助手 — 松针 Pinea</title>
-<meta name="description" content="松针 Pinea 内置两级标签树、资源与预算面板、加密密码保险库、广告拦截与 WebDAV 端到端加密同步；AI 助手支持自带 Key 的页面问答、总结、翻译、表格提取与单标签任务代理。">
+<meta name="description" content="松针 Pinea 内置两级标签树、资源与预算面板、加密密码保险库、广告拦截与 WebDAV 端到端加密同步；AI 助手支持自带 Key 的页面问答、总结、翻译、表格提取与多标签任务代理。">
 <meta name="theme-color" content="#f6f4ee">
 <link rel="canonical" href="https://pinea.zhangjh.cn/features">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="松针 Pinea">
 <meta property="og:title" content="功能与 AI 助手 — 松针 Pinea">
-<meta property="og:description" content="松针 Pinea 内置两级标签树、资源与预算面板、加密密码保险库、广告拦截与 WebDAV 端到端加密同步；AI 助手支持自带 Key 的页面问答、总结、翻译、表格提取与单标签任务代理。">
+<meta property="og:description" content="松针 Pinea 内置两级标签树、资源与预算面板、加密密码保险库、广告拦截与 WebDAV 端到端加密同步；AI 助手支持自带 Key 的页面问答、总结、翻译、表格提取与多标签任务代理。">
 <meta property="og:url" content="https://pinea.zhangjh.cn/features">
 <meta property="og:image" content="https://pinea.zhangjh.cn/assets/img/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -195,11 +195,12 @@
         </article>
         <article class="card dark-card">
           <span class="tag mint">已实现</span>
-          <h3>任务代理 · 单标签最小闭环</h3>
+          <h3>任务代理 · 多标签</h3>
           <ul class="ticks">
-            <li>结构化页面快照（最多 120 个元素）→ 动作集 → 观察-规划-执行-校验</li>
-            <li>步骤可视化、可随时停止；只读自动，写入前停下等你确认</li>
-            <li>支付、提交、删除类动作一律人工拍板</li>
+            <li>自己开 / 切 / 关标签，跨站比价、汇总；任务标签收进「AI 任务」分组，结束后自动冷存</li>
+            <li>起始页直接描述目标即可下发，静默执行不抢焦点；结果与历史支持 Markdown 表格</li>
+            <li>提交 / 付款 / 删除前切到对应标签人工确认，顶部全局运行条可在任意标签查看 / 停止 / 允许 / 拒绝</li>
+            <li>任务可续跑：中断或完成后输入「继续」或补充要求，带着已完成步骤接着做</li>
             <li>只操作顶层文档可见元素：跨域 iframe、Shadow DOM 组件不可见</li>
           </ul>
         </article>
@@ -217,7 +218,7 @@
 
       <div class="roadmap">
         <span class="roadmap-k">规划中</span>
-        <p>多标签任务与任务模板 · 哨兵监控（语义 diff 与行动闭环）· 个人记忆（历史语义检索）· 数据工坊 · 统一工具层与本地 MCP Server。</p>
+        <p>任务模板 · 哨兵监控（语义 diff 与行动闭环）· 个人记忆（历史语义检索）· 数据工坊 · 统一工具层与本地 MCP Server。</p>
       </div>
     </div>
   </section>
@@ -291,7 +292,7 @@
   </div>
 </footer>
 
-<script src="assets/js/site.26fad53a.js" defer></script>
+<script src="assets/js/site.27b8b48e.js" defer></script>
 
 <!-- 51.la 站点统计 -->
 <script charset="UTF-8" id="LA_COLLECT" src="https://sdk.51.la/js-sdk-pro.min.js"></script>

@@ -313,7 +313,7 @@
     function closeList() { list = null; listType = ''; }
     lines.forEach(function (raw) {
       var trimmed = raw.trim();
-      if (!trimmed) { flushPara(); closeList(); return; }
+      if (!trimmed) { flushPara(); return; }
       var hm = trimmed.match(/^(#{3,6})\s+(.*)$/);
       if (hm) {
         flushPara(); closeList();
@@ -323,17 +323,18 @@
         return;
       }
       var ul = trimmed.match(/^[-*+]\s+(.*)$/);
-      var ol = trimmed.match(/^\d+[.)]\s+(.*)$/);
+      var ol = trimmed.match(/^(\d+)[.)]\s+(.*)$/);
       if (ul || ol) {
         flushPara();
         var type = ol ? 'OL' : 'UL';
         if (!list || listType !== type) {
           list = document.createElement(type === 'OL' ? 'ol' : 'ul');
+          if (ol && Number(ol[1]) > 1) list.start = Number(ol[1]);
           listType = type;
           target.appendChild(list);
         }
         var li = document.createElement('li');
-        appendInline(li, (ol || ul)[1]);
+        appendInline(li, ol ? ol[2] : ul[1]);
         list.appendChild(li);
         return;
       }
